@@ -3,6 +3,8 @@
 > **STATUS: ADOPTED FRAMEWORK** — Blueprint v1.0 adopted by the founder, October 31, 2026 (CHANGE-REPORT-2026-10-31.md, Addendum 2).
 >
 > **No technical integration or cross-project connection has been implemented.** Nothing in this registry describes a live connection between projects. Documenting or extracting a workflow does **not** establish a technical connection, and no entry may be read as one.
+>
+> **UPDATE — December 3, 2026:** six integration contracts are now DOCUMENTED (see "Contracts documented" below) and one first candidate is PROPOSED. The CONNECT layer's own packet machinery (envelope, signatures, audit, registry) was built and locally tested December 2, 2026 in a separate local implementation repository, and one review exchange (communication test #1) was carried by the founder's ChatGPT account route on December 3, 2026. **Neither fact is a project-to-project integration**, and this registry does not record either as one. `live_connected_agents` remains **0**.
 
 Every proposed integration is recorded here with: **what is shared, what is explicitly NOT shared, the verification evidence (labeled by class), and the date of last review.** Maturity is stated on the ladder: DOCUMENTED → IMPLEMENTED → TESTED → INDEPENDENTLY VERIFIED → APPROVED FOR REUSE. *Founder-reported* evidence is never presented as *independently verified*.
 
@@ -16,7 +18,7 @@ Every proposed integration is recorded here with: **what is shared, what is expl
 - **Capability:** C-LDW-001 — [capabilities/verified-local-data-workflow.md](capabilities/verified-local-data-workflow.md)
 - **Owner:** Muse (documenting agent). Approver of record for any status change: the Founder.
 - **Source project:** Community Bridge (the pattern was proven there first)
-- **Documented:** October 31, 2026 · **Last review:** October 31, 2026
+- **Documented:** October 31, 2026 · **Last review:** December 3, 2026 (record re-read during the completion build; content unchanged)
 
 ### What is shared
 - The **documentation of the workflow**: collect from authoritative sources → verify every shipped field → hedge conflicts, never guess → exclude and document the unverifiable → date-stamp → publish with provenance and a pull rule.
@@ -46,9 +48,28 @@ Every proposed integration is recorded here with: **what is shared, what is expl
 
 ---
 
+## Contracts documented (December 3, 2026)
+
+Under the founder's Two-Project Completion Order, integration contracts for all six ecosystem projects were written *before* any building, so each boundary is decided while nothing is at stake. **Every contract is DOCUMENTED only — none is implemented, and none authorizes a build.** Full texts: [integrations/](integrations/).
+
+| Project | Contract | Shared (if ever built) | Explicitly NOT shared | Maturity |
+|---|---|---|---|---|
+| M&Q University | [integrations/mq-university.md](integrations/mq-university.md) | Capability documents, teaching patterns, parity standards | All student data, any form | DOCUMENTED |
+| One-Minute Page | [integrations/one-minute-page.md](integrations/one-minute-page.md) | The C-LDW-001 pattern and its standards | Any shop dataset; Community Bridge data above all | DOCUMENTED |
+| Plates for Hope | [integrations/plates-for-hope.md](integrations/plates-for-hope.md) | Planning patterns and templates | Recipient, requester, and donor data — raw, aggregated, or anonymized | DOCUMENTED |
+| Community Bridge | [integrations/community-bridge.md](integrations/community-bridge.md) | Pattern documentation (already extracted Oct 31) | The dataset, listings, provenance records | DOCUMENTED |
+| Family Bridge | [integrations/family-bridge.md](integrations/family-bridge.md) | Nothing — project parked by founder order | Everything; the contract is a fence | DOCUMENTED |
+| MNQ Scalp Stacks | [integrations/mnq-scalp-stacks.md](integrations/mnq-scalp-stacks.md) | Whitelisted already-public status fields, one-way | Journal, signals, credentials, any control path | DOCUMENTED |
+
+Acceptance for any contract, if the founder authorizes building it, follows [governance/INTEGRATION-ACCEPTANCE-TESTS.md](governance/INTEGRATION-ACCEPTANCE-TESTS.md) — including the negative boundary tests and the independent-verification standard (recomputation from artifacts, verdict in the §3 vocabulary, identity anchored by signed packet or, per the founder's December 3, 2026 amendment, by the reviewer's signed-in account).
+
+## First candidate (PROPOSED — December 3, 2026)
+
+**MNQ Scalp Stacks → CONNECT one-way read-only status announcement** — the dashboard's already-public status fields rendered as a signed Rev5 STATUS packet, recorded in the CONNECT exchange and audit log. Full reasoning, steps, dependencies, risks, and completion criteria: [governance/FIRST-INTEGRATION-CANDIDATE.md](governance/FIRST-INTEGRATION-CANDIDATE.md). Status: **PROPOSED** — not authorized, not built. If built and verified, this registry entry will be updated with its evidence; `live_connected_agents` would remain 0 (the author is Muse; no second agent holds an issued key).
+
 ## Actual integrations
 
-**None.** There are no technical integrations between M&Q AI CONNECT and any project, or between any projects, as of October 31, 2026.
+**None.** There are no technical integrations between M&Q AI CONNECT and any project, or between any projects, as of December 3, 2026. (The CONNECT layer's own local packet machinery and the December 3, 2026 account-route review exchange are recorded in the Capability Registry and the completion report — they are agent-layer facts, not project integrations, and are deliberately not entered here as integrations.)
 
 ## Explicitly deferred (Blueprint §5 — not integrations, do not build)
 
