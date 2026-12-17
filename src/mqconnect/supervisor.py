@@ -1,0 +1,142 @@
+"""M&Q AI Connect supervisor — read-only supervision of the MNQ paper dashboard.
+
+Founder order Dec 17, 2026: finish Connect ourselves ("It's me and you");
+the missing piece is Connect supervising the dashboard. This module is
+that supervision, read-only first:
+
+- GET only. No POST/PUT/DELETE, no orders, no control calls, no keys.
+- Paper only. A status payload that does not declare PAPER is refused
+  (fail closed) — the supervisor never supervises a live account.
+- Truthful labels: connectivity, approval, pause/kill state, position,
+  daily P&L vs the founder's -$300 daily max loss, journal size and
+  Analyst state are reported exactly as the dashboard states them.
+  Missing fields are reported as UNKNOWN, never invented.
+- Alerts are observations for the founder, not actions. Nothing here
+  can arm, approve, flatten, or trade.
+
+Stdlib only (urllib), injectable fetcher for tests.
+"""
+from __future__ import annotations
+
+import json
+import urllib.request
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+
+DEFAULT_BASE_URL = "https://mnq-scalp-stacks-backend.onrender.com"
+STATUS_PATH = "/api/paper-bridge/status"
+JOURNAL_PATH = "/api/paper-bridge/journal"
+DAILY_MAX_LOSS = -300.0  # founder ruling Dec 16, 2026 (PR #55)
+RISK_CAP_DOLLARS = 369.0  # founder-approved Strategy B paper profile
+
+
+class SupervisorRefusal(RuntimeError):
+    """Raised when supervision must fail closed (e.g. non-PAPER payload)."""
+
+
+def _get_json(url: str, timeout: float = 30.0) -> dict:
+    req = urllib.request.Request(url, method="GET",
+                                 headers={"Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+        return json.loads(resp.read().decode("utf-8"))
+
+
+@dataclass
+class SupervisionReport:
+    checked_at: str
+    environment: str
+    position_side: str | None
+    position_qty: float
+    daily_pnl: float | None
+    daily_trades: int | None
+    max_daily_loss: float | None
+    automation_paused: bool | None
+    kill_switch: bool | None
+    risk_approval_status: str
+    approval_expires_at: str | None
+    journal_entries: int | None
+    analyst_status: str
+    analyst_reviews: int | None
+    connectivity: str
+    alerts: list[str] = field(default_factory=list)
+
+    @property
+    def flat(self) -> bool:
+        return not self.position_qty
+
+    def summary(self) -> str:
+        pos = "flat" if self.flat else f"{self.position_side} {self.position_qty:g}"
+        pnl = "UNKNOWN" if self.daily_pnl is None else f"${self.daily_pnl:+,.2f}"
+        lines = [
+            f"[{self.checked_at}] PAPER supervision — position {pos}, "
+            f"daily P&L {pnl} ({self.daily_trades} trades), "
+            f"approval {self.risk_approval_status}"
+            + (f" to {self.approval_expires_at}" if self.approval_expires_at else ""),
+            f"paused={self.automation_paused} kill={self.kill_switch} "
+            f"journal={self.journal_entries} analyst={self.analyst_status}"
+            f"({self.analyst_reviews}) connectivity={self.connectivity}",
+        ]
+        lines += [f"ALERT: {a}" for a in self.alerts]
+        return "\n".join(lines)
+
+
+class DashboardSupervisor:
+    """Read-only supervisor. `fetch` injectable for tests; GET only."""
+
+    def __init__(self, base_url: str = DEFAULT_BASE_URL, fetch=None):
+        self.base_url = base_url.rstrip("/")
+        self._fetch = fetch or _get_json
+
+    def check(self) -> SupervisionReport:
+        status = self._fetch(self.base_url + STATUS_PATH)
+        return self.evaluate(status)
+
+    def evaluate(self, status: dict) -> SupervisionReport:
+        env = str(status.get("environment") or "").upper()
+        if env != "PAPER":
+            raise SupervisorRefusal(
+                f"refusing to supervise non-PAPER environment: {env or 'UNKNOWN'}")
+        risk = status.get("risk") or {}
+        paper = status.get("paper") or {}
+        pos = paper.get("position") or {}
+        analyst = status.get("analyst") or {}
+        approval = risk.get("risk_approval") or {}
+        report = SupervisionReport(
+            checked_at=datetime.now(timezone.utc).isoformat(),
+            environment=env,
+            position_side=pos.get("side"),
+            position_qty=float(pos.get("qty") or 0),
+            daily_pnl=risk.get("daily_pnl"),
+            daily_trades=risk.get("daily_trades"),
+            max_daily_loss=risk.get("max_daily_loss"),
+            automation_paused=risk.get("automation_paused"),
+            kill_switch=risk.get("kill_switch"),
+            risk_approval_status=str(risk.get("risk_approval_status") or "UNKNOWN"),
+            approval_expires_at=approval.get("expires_at"),
+            journal_entries=paper.get("journal_entries"),
+            analyst_status=str(analyst.get("provider_status") or "UNKNOWN"),
+            analyst_reviews=analyst.get("reviews_recorded"),
+            connectivity=str((status.get("connectivity") or {}).get("provider")
+                             or "UNKNOWN"),
+        )
+        if report.max_daily_loss != DAILY_MAX_LOSS:
+            report.alerts.append(
+                f"max_daily_loss is {report.max_daily_loss}, founder ruling "
+                f"is {DAILY_MAX_LOSS:g}")
+        if report.daily_pnl is not None and report.daily_pnl <= DAILY_MAX_LOSS:
+            report.alerts.append(
+                f"daily P&L {report.daily_pnl:+.2f} at/beyond daily max loss "
+                f"{DAILY_MAX_LOSS:g} — lockout expected")
+        if report.kill_switch:
+            report.alerts.append("kill switch ACTIVE")
+        if not report.flat and report.risk_approval_status != "APPROVED":
+            report.alerts.append(
+                f"position open ({report.position_side} {report.position_qty:g}) "
+                f"while approval is {report.risk_approval_status}")
+        if report.analyst_status != "CONNECTED":
+            report.alerts.append(f"Analyst {report.analyst_status}")
+        return report
+
+
+if __name__ == "__main__":  # pragma: no cover - manual live check
+    print(DashboardSupervisor().check().summary())

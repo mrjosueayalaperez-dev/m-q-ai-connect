@@ -1,0 +1,18 @@
+{
+  "muse": {
+    "status": "ISSUED",
+    "algorithm": "Ed25519",
+    "public_key": "gGx2oCdSh17sLvRj10yOsfuQbuxFyhN9XMTdd93gncw=",
+    "fingerprint": "8126a2cbf63a9b224c7ec68f834d540faf184e5e3fe387769b5c8782c26d57f0",
+    "issued": "2026-12-02",
+    "channel": "generated locally by the builder; public half announced in a founder-relay packet"
+  },
+  "zelator": {
+    "status": "UNISSUED",
+    "algorithm": "Ed25519",
+    "public_key": null,
+    "fingerprint": null,
+    "issued": null,
+    "channel": "no key received — a real key can only arrive in a packet from Zelator via the founder relay"
+  }
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.keys/
+demo_state/
+live_state/
+dashboard/state/
+*.egg-info/
