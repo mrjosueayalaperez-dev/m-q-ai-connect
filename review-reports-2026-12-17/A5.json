@@ -1,0 +1,27 @@
+{
+  "role": "volume-candle",
+  "report": {
+    "agent_id": "A5",
+    "role": "volume-candle",
+    "verdict": "CONDITIONAL_PASS",
+    "status": "OK",
+    "summary": "Volume/candle classification is wired (OK) but produced 0 records this cycle and its bubble/candle thresholds remain PROPOSED_UNRATIFIED \u2014 confirmation evidence only, never permission.",
+    "evidence": [
+      "Live: A5 status OK, record_count 0; note states thresholds unratified, confirmation evidence only",
+      "Dashboard code labels thresholds_status=PROPOSED_UNRATIFIED (EN/ES) since PR #64; tests pin the label"
+    ],
+    "gaps": [
+      "Founder ratification of bubble/candle thresholds still owed; unratified thresholds cannot gate entries",
+      "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+    ],
+    "generated_at": "2026-12-17T13:29:54+00:00",
+    "paper_only": true,
+    "supporting_only": true,
+    "trade_permission": false,
+    "dashboard_main": "c26f0b1",
+    "connect_main": "a7de81b",
+    "source": "live /api/agent-context + /api/gamma-context Dec 17 2026; Connect capability matrix (supervisor, per-role keys, signed reports, 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED)"
+  },
+  "signature": "09CLg5sF9rs4MwJjYUwW0dURC+E1rX3gJAjyKWx0Dd215db7Nnu+8JxBBWg5Dl10I1IClzX+ZTFK57SkgdXUCA==",
+  "fingerprint": "e7ab2303f8fa6b89163436157651d8f975aefc5ca38b75ba973014516aabb0fc"
+}

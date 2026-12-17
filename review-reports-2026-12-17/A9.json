@@ -1,0 +1,27 @@
+{
+  "role": "sentinel",
+  "report": {
+    "agent_id": "A9",
+    "role": "sentinel",
+    "verdict": "WATCH_ONLY",
+    "status": "UNVERIFIABLE",
+    "summary": "Risk/execution sentinel is read-only watch by design \u2014 it cannot authorize, block, or override \u2014 and this cycle is UNVERIFIABLE because the daily Analyst call count is not readable from the bridge status surface.",
+    "evidence": [
+      "Live: A9 status UNVERIFIABLE, 2 records, 200 journal rows evaluated, 1 finding; unverifiable_counts analyst_calls=1",
+      "Expectation basis stated honestly: no founder arming expectation on record in this surface; PR #64 added analyst-count input + unverifiable_detail"
+    ],
+    "gaps": [
+      "Analyst call count unreadable live (bridge exposes counts only partially); sentinel verdict ceiling is WATCH_ONLY \u2014 no enforcement authority",
+      "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+    ],
+    "generated_at": "2026-12-17T13:29:54+00:00",
+    "paper_only": true,
+    "supporting_only": true,
+    "trade_permission": false,
+    "dashboard_main": "c26f0b1",
+    "connect_main": "a7de81b",
+    "source": "live /api/agent-context + /api/gamma-context Dec 17 2026; Connect capability matrix (supervisor, per-role keys, signed reports, 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED)"
+  },
+  "signature": "8GL6SDocyy28RT6WVF7X3utf+fJ52SxBlQG9XSFx6ZRjJsnFUrmu+ZDUDtZVqGAMoEXssjerDzbZ6ZpR88WPCw==",
+  "fingerprint": "b788ee05212c6af72a0c9c9fc868964fdefc0eb3c632abd059f7aebe802b3fd2"
+}

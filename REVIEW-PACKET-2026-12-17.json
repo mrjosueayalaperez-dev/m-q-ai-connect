@@ -55,7 +55,7 @@
         "scripts/verify_report.py \u2014 exit 0 VERIFIED / 1 FAILED / 2 usage; public keys only",
         "SUPERVISOR-REPORT-SAMPLE-2026-12-17.json verifies against the pinned supervisor key"
       ],
-      "gap": "Only the supervisor has a committed signed-report proof so far; A1-A9 signed reports are what this packet intakes and judges \u2014 until they arrive verified, agent claims are unverified."
+      "gap": "A1-A9 signed review reports are committed under review-reports-2026-12-17/ and intaked by this packet; a verified signature proves authorship, not truth, and not a live connection."
     },
     {
       "capability": "Registry (C5, local record)",
@@ -91,95 +91,169 @@
     "A1": {
       "agent": "A1",
       "role": "director",
-      "state": "MISSING",
-      "verdict": null,
-      "summary": null,
-      "evidence": [],
-      "gaps": [],
-      "errors": []
+      "state": "VERIFIED",
+      "verdict": "CONDITIONAL_PASS",
+      "summary": "Director brief is live and honest: cycle ATTENTION because A8 reports DISCREPANCY and A9 UNVERIFIABLE; no directional trade call, supporting only.",
+      "evidence": [
+        "Live agent-context 2026-12-17T13:29:54Z: A1 status ATTENTION, 1 DIRECTOR_BRIEF record, agents_ok A2-A7, agents_attention A8 DISCREPANCY + A9 UNVERIFIABLE, 492 bars supplied",
+        "Dashboard PR #64 merged main c26f0b1; A1 Director wired in PR #63, EN/ES brief",
+        "Connect capability judged: supervisor watch-and-report + signed role reports exist locally; A1 signs as director under its pinned key"
+      ],
+      "gaps": [
+        "ATTENTION is unresolved until A8 discrepancy and A9 unverifiable conditions clear; director cannot clear them itself",
+        "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+      ],
+      "errors": [],
+      "fingerprint": "db4e1a8179740ef2bb62a4e119dfde5f54b7d8d58a875d9f28ab42d8dfc59122"
     },
     "A2": {
       "agent": "A2",
       "role": "market-data",
-      "state": "MISSING",
-      "verdict": null,
-      "summary": null,
-      "evidence": [],
-      "gaps": [],
-      "errors": []
+      "state": "VERIFIED",
+      "verdict": "CONDITIONAL_PASS",
+      "summary": "Feed-truth reporting works but the feed is delayed: measured delay ~609s vs stated 600s (DELAYED-WITHIN-TOLERANCE); three legs honestly UNVERIFIABLE, no live-CME truth claimed.",
+      "evidence": [
+        "Live: A2 status OK, 4 records \u2014 1 DELAYED-WITHIN-TOLERANCE (Yahoo NQ=F, 492 bars, last bar 08:19:46 ET, measured_delay_seconds 608.8), 3 UNVERIFIABLE (session gaps, signals receiver, TradingView LIVE-CME leg)",
+        "Data label DELAYED-ESTIMATE stated on records; freshness measured, not assumed"
+      ],
+      "gaps": [
+        "No real-time CME feed in the dashboard; live-feed truth unproven \u2014 delayed estimate only",
+        "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+      ],
+      "errors": [],
+      "fingerprint": "877f7c253d622de4737e5be6847161aa221755909f10d5e46b451d6f2834fdf1"
     },
     "A3": {
       "agent": "A3",
       "role": "dom",
-      "state": "MISSING",
-      "verdict": null,
-      "summary": null,
-      "evidence": [],
-      "gaps": [],
-      "errors": []
+      "state": "VERIFIED",
+      "verdict": "FORMAT_ONLY",
+      "summary": "DOM is an ESTIMATED tape ladder from 1m bars, honestly labeled ESTIMATED_TAPE_NOT_DEPTH; it is not true depth and must never be read as an order book.",
+      "evidence": [
+        "Live: A3 status ESTIMATED, 1 DOM_ESTIMATED_TAPE record, is_true_depth=false, depth_available=false, EN/ES not-depth labels",
+        "Dashboard PR #63 A3 DOM estimated tape; label honesty verified in-cycle by A8 checks"
+      ],
+      "gaps": [
+        "No Level 2 / order-book feed connected; true DOM depth NOT_BUILT until a depth source exists",
+        "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+      ],
+      "errors": [],
+      "fingerprint": "dbdc3f2c0e1672bd2a2a43df7255dc8d04c0a4b58cc6f75ae352854055953bd1"
     },
     "A4": {
       "agent": "A4",
       "role": "footprint-delta",
-      "state": "MISSING",
-      "verdict": null,
-      "summary": null,
-      "evidence": [],
-      "gaps": [],
-      "errors": []
+      "state": "VERIFIED",
+      "verdict": "CONDITIONAL_PASS",
+      "summary": "Footprint/delta estimator runs and labels itself estimated/insufficient rather than overstating: live record classification INSUFFICIENT, corroborating only.",
+      "evidence": [
+        "Live: A4 status OK, 1 record classified INSUFFICIENT, bar-derived estimator splits, supporting_only=true, trade_permission=false",
+        "A8 independently re-derives A4 claims from source bars (confidence cap 0.7 for bar-derived estimates)"
+      ],
+      "gaps": [
+        "Bar-derived estimate, not tick footprint; insufficient-data cycles produce no usable delta claim",
+        "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+      ],
+      "errors": [],
+      "fingerprint": "e375107fd7ff322a0deba749059ac4dfd3b173d131bec2f14b3169082aede4b8"
     },
     "A5": {
       "agent": "A5",
       "role": "volume-candle",
-      "state": "MISSING",
-      "verdict": null,
-      "summary": null,
-      "evidence": [],
-      "gaps": [],
-      "errors": []
+      "state": "VERIFIED",
+      "verdict": "CONDITIONAL_PASS",
+      "summary": "Volume/candle classification is wired (OK) but produced 0 records this cycle and its bubble/candle thresholds remain PROPOSED_UNRATIFIED \u2014 confirmation evidence only, never permission.",
+      "evidence": [
+        "Live: A5 status OK, record_count 0; note states thresholds unratified, confirmation evidence only",
+        "Dashboard code labels thresholds_status=PROPOSED_UNRATIFIED (EN/ES) since PR #64; tests pin the label"
+      ],
+      "gaps": [
+        "Founder ratification of bubble/candle thresholds still owed; unratified thresholds cannot gate entries",
+        "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+      ],
+      "errors": [],
+      "fingerprint": "e7ab2303f8fa6b89163436157651d8f975aefc5ca38b75ba973014516aabb0fc"
     },
     "A6": {
       "agent": "A6",
       "role": "market-structure",
-      "state": "MISSING",
-      "verdict": null,
-      "summary": null,
-      "evidence": [],
-      "gaps": [],
-      "errors": []
+      "state": "VERIFIED",
+      "verdict": "CONDITIONAL_PASS",
+      "summary": "Gamma context is live delayed: OK_DELAYED from FlashAlpha previous-session snapshot (SHORT_GAMMA, flip 657.75 QQQ / ~27771 NQ est.), supporting only; CBOE leg blocked, fallback honest.",
+      "evidence": [
+        "Live /api/gamma-context Dec 17: status OK_DELAYED, source flashalpha_free_summary, as_of 2026-12-17T00:20Z, call_wall 650 / put_wall 630, attempts cboe=HTTPStatusError then flashalpha=OK",
+        "Agent-context A6 WIRED_ELSEWHERE pointing at /api/gamma-context; PRs #59-#61 gamma + fallback merged"
+      ],
+      "gaps": [
+        "Previous-session delayed snapshot, not intraday gamma; CBOE blocked from Render; levels are context, trade_permission=false",
+        "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+      ],
+      "errors": [],
+      "fingerprint": "e4ce40af4a4ff093040a916139a67ea5665644d037fc37c5b3bb5cd271592376"
     },
     "A7": {
       "agent": "A7",
       "role": "cross-market",
-      "state": "MISSING",
-      "verdict": null,
-      "summary": null,
-      "evidence": [],
-      "gaps": [],
-      "errors": []
+      "state": "VERIFIED",
+      "verdict": "UNVERIFIABLE",
+      "summary": "Cross-market divergence cannot be judged: no NQ second-leg feed is connected, so A7 honestly reports UNVERIFIABLE (NO_MATCHED_TIMESTAMPS) instead of inventing a divergence.",
+      "evidence": [
+        "Live: A7 record classification UNVERIFIABLE, reason NO_MATCHED_TIMESTAMPS, data_source dashboard_feed | not_connected, MNQ/NQ 1m",
+        "Note names the missing leg explicitly; no divergence claim made"
+      ],
+      "gaps": [
+        "NQ second-leg feed not connected \u2014 A7 capability unproven until both legs share timestamps",
+        "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+      ],
+      "errors": [],
+      "fingerprint": "e575a5132bcabb7bd594d6e2d95d24dbc8724ca323f9b38275abcd63c4b554c6"
     },
     "A8": {
       "agent": "A8",
       "role": "validator",
-      "state": "MISSING",
-      "verdict": null,
-      "summary": null,
-      "evidence": [],
-      "gaps": [],
-      "errors": []
+      "state": "VERIFIED",
+      "verdict": "CONDITIONAL_PASS",
+      "summary": "Validator is doing its job \u2014 it found a real discrepancy: 7 records (3 DISCREPANCY / 4 CONFIRMED), claims checked 1/1, confirmed 0, discrepancy 1 (stale-as-fresh source bar). The discrepancy is in the validated data, and A8 surfaces it with detail instead of passing it.",
+      "evidence": [
+        "Live: A8 status DISCREPANCY, coverage claims_made=1 claims_checked=1 claims_confirmed=0 claims_discrepancy=1; checks_run confidence_caps, envelope_completeness, label_honesty, provenance, source_freshness, timestamp_session",
+        "Discrepancy detail: newest supplied source bar closed 08:20:46 ET flagged stale-as-fresh; PR #64 added discrepancy_detail EN/ES"
+      ],
+      "gaps": [
+        "Underlying stale-bar discrepancy unresolved in the feed cycle; validator coverage is 1 claim this cycle, not full-surface proof",
+        "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+      ],
+      "errors": [],
+      "fingerprint": "e7d275e0814c38c22ad7c4a9753001c02fbf927b2dd7c540532691c0c075b2c9"
     },
     "A9": {
       "agent": "A9",
       "role": "sentinel",
-      "state": "MISSING",
-      "verdict": null,
-      "summary": null,
-      "evidence": [],
-      "gaps": [],
-      "errors": []
+      "state": "VERIFIED",
+      "verdict": "WATCH_ONLY",
+      "summary": "Risk/execution sentinel is read-only watch by design \u2014 it cannot authorize, block, or override \u2014 and this cycle is UNVERIFIABLE because the daily Analyst call count is not readable from the bridge status surface.",
+      "evidence": [
+        "Live: A9 status UNVERIFIABLE, 2 records, 200 journal rows evaluated, 1 finding; unverifiable_counts analyst_calls=1",
+        "Expectation basis stated honestly: no founder arming expectation on record in this surface; PR #64 added analyst-count input + unverifiable_detail"
+      ],
+      "gaps": [
+        "Analyst call count unreadable live (bridge exposes counts only partially); sentinel verdict ceiling is WATCH_ONLY \u2014 no enforcement authority",
+        "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+      ],
+      "errors": [],
+      "fingerprint": "b788ee05212c6af72a0c9c9fc868964fdefc0eb3c632abd059f7aebe802b3fd2"
     }
   },
-  "verified_agents": [],
+  "verified_agents": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9"
+  ],
   "honest_gaps": [
     "0 agents LIVE_CONNECTED; LOCALLY_REGISTERED / ISSUED is not LIVE_CONNECTED.",
     "Zelator ceiling is LOCALLY_REGISTERED \u2014 reviewer cannot self-review register_live.",
@@ -187,8 +261,8 @@
     "Private seeds never in repo/chat; possession is proven only by verified signature.",
     "Paper/watch only: Connect cannot arm, approve, flatten, or trade; nothing here authorizes live money."
   ],
-  "verdict": "INCOMPLETE",
-  "verdict_note": "0/9 A1-A9 signed reports verified; missing/invalid reports must arrive signed before independent review can judge the agents. Not 100%.",
+  "verdict": "READY_FOR_INDEPENDENT_REVIEW_NOT_100",
+  "verdict_note": "All 9 signed reports verified against pinned keys, but 0 agents are LIVE_CONNECTED: local registration + signed reports are not a live connection. Reviewer judges; register_live gates unchanged. Not 100%.",
   "reviewer_instructions": [
     "Re-run: ~/.venvs/connect/bin/python -m pytest tests/ -q",
     "Verify the sample: python3 scripts/verify_report.py SUPERVISOR-REPORT-SAMPLE-2026-12-17.json",

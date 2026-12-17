@@ -1,0 +1,27 @@
+{
+  "role": "footprint-delta",
+  "report": {
+    "agent_id": "A4",
+    "role": "footprint-delta",
+    "verdict": "CONDITIONAL_PASS",
+    "status": "OK",
+    "summary": "Footprint/delta estimator runs and labels itself estimated/insufficient rather than overstating: live record classification INSUFFICIENT, corroborating only.",
+    "evidence": [
+      "Live: A4 status OK, 1 record classified INSUFFICIENT, bar-derived estimator splits, supporting_only=true, trade_permission=false",
+      "A8 independently re-derives A4 claims from source bars (confidence cap 0.7 for bar-derived estimates)"
+    ],
+    "gaps": [
+      "Bar-derived estimate, not tick footprint; insufficient-data cycles produce no usable delta claim",
+      "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+    ],
+    "generated_at": "2026-12-17T13:29:54+00:00",
+    "paper_only": true,
+    "supporting_only": true,
+    "trade_permission": false,
+    "dashboard_main": "c26f0b1",
+    "connect_main": "a7de81b",
+    "source": "live /api/agent-context + /api/gamma-context Dec 17 2026; Connect capability matrix (supervisor, per-role keys, signed reports, 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED)"
+  },
+  "signature": "XBCrVLlueobdfLi5FV4yRBfz6N7bxDxpPiklv0QEjbPN4Z5cv1W2mSezOVg/RBtjjUg6UKnqGqz+VZvDoe1XAg==",
+  "fingerprint": "e375107fd7ff322a0deba749059ac4dfd3b173d131bec2f14b3169082aede4b8"
+}
