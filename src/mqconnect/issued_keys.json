@@ -8,12 +8,12 @@
     "channel": "generated locally by the builder; public half announced in a founder-relay packet"
   },
   "zelator": {
-    "status": "UNISSUED",
+    "status": "ISSUED",
     "algorithm": "Ed25519",
-    "public_key": null,
-    "fingerprint": null,
-    "issued": null,
-    "channel": "no key received \u2014 a real key can only arrive in a packet from Zelator via the founder relay"
+    "public_key": "Gqnn2QvxClPsFKEsPYQSTyetgFmCtdfv/2oBPw/2ZPk=",
+    "fingerprint": "bc9cdbe44214ee3087f56e1bf85c6b2f6031aca2a9b8d8db14e73570f6b99528",
+    "issued": "2026-12-17",
+    "channel": "Founder ruling Dec 17 2026 (Muse makes the Connect keys; Josue final approval; go-ahead 7:45 AM ET): generated locally by Muse, private seed in ~/.mqconnect-keys 0600, public pinned. Reviewer role; ceiling LOCALLY_REGISTERED, cannot self-review register_live, not LIVE_CONNECTED"
   },
   "supervisor": {
     "status": "ISSUED",
@@ -110,5 +110,13 @@
     "fingerprint": "b788ee05212c6af72a0c9c9fc868964fdefc0eb3c632abd059f7aebe802b3fd2",
     "issued": "2026-12-17",
     "channel": "Founder permission Dec 17 2026 4:19 AM ET: each agent its own key; generated locally, private seed in ~/.mqconnect-keys 0600, public pinned"
+  },
+  "founder": {
+    "status": "ISSUED",
+    "algorithm": "Ed25519",
+    "public_key": "S7Z2pqMCBAlMbM+ctc0XlR75vC1JGimIRZ2Zs9qi6Tg=",
+    "fingerprint": "6e91e140c39ec03a8871574ae8dc84da934f5cb25f33e1bdc844e40b166e1b60",
+    "issued": "2026-12-17",
+    "channel": "Founder ruling Dec 17 2026 (Muse makes the Connect keys; Josue final approval; go-ahead 7:45 AM ET): generated locally by Muse, private seed in ~/.mqconnect-keys 0600, public pinned as founder trust anchor. Pinning authorizes no live connection or trading"
   }
 }

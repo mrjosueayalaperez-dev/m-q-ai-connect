@@ -17,15 +17,17 @@ Full detail: [STATUS.md](STATUS.md) · [STATUS.es.md](STATUS.es.md)
 - **PAPER / WATCH ONLY.** Connect supervises the MNQ paper dashboard
   read-only (GET only, fail-closed on non-PAPER); it cannot arm,
   approve, flatten, or trade.
-- **13 identities LOCALLY_REGISTERED** (`muse` + 12 per-role keys
-  issued Dec 17, 2026 per founder permission; public keys pinned in
-  `src/mqconnect/issued_keys.json`, private seeds outside the repo).
-  LOCALLY_REGISTERED is **not** LIVE_CONNECTED — no agent is
-  live-connected and none is claimed operational on local evidence.
-- **Founder master key and Zelator key: UNISSUED**, by design. The
-  founder generates his by his own hand only (`FOUNDER-KEY.md`);
-  Zelator's key is his to supply. `register_live` fails closed until
-  then.
+- **14 identities LOCALLY_REGISTERED** (the earlier 13 — `muse` + 12
+  per-role keys issued Dec 17, 2026 — plus `zelator`, independent
+  reviewer; public keys pinned in `src/mqconnect/issued_keys.json`,
+  private seeds outside the repo). LOCALLY_REGISTERED is **not**
+  LIVE_CONNECTED — **0 agents are live-connected** and none is
+  claimed operational on local evidence.
+- **Founder master key and Zelator reviewer key: ISSUED/pinned**
+  Dec 17, 2026 per Josue's ruling (Muse generated locally, Josue
+  final approval; anchors in `src/mqconnect/trusted_keys.json`, see
+  `FOUNDER-KEY.md`). Zelator's ceiling is LOCALLY_REGISTERED and he
+  cannot self-review `register_live`; pinning connects nothing live.
 - Signed supervisor reports verify against the pinned supervisor key:
   `python3 scripts/verify_report.py SUPERVISOR-REPORT-SAMPLE-2026-12-17.json`
 - Rev5 specification: ADOPTED Dec 2, 2026, frozen as reference

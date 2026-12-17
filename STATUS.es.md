@@ -9,46 +9,50 @@ automatización con dinero real.
 
 ## Lo que es verdad hoy
 
-- **13 identidades LOCALLY_REGISTERED** en el registro C5
-  (`state/connect_registry.json`): `muse` (2 de diciembre) más 12
-  roles emitidos el 17 de diciembre con permiso del fundador — roles
-  A1–A9 del panel (`director`, `market-data`, `dom`,
-  `footprint-delta`, `volume-candle`, `market-structure`,
-  `cross-market`, `validator`, `sentinel`) y las identidades de
-  reporte `supervisor`, `analyst`, `moose`. Cada uno tiene su propia
-  clave Ed25519; las semillas privadas viven fuera del repositorio
+- **14 identidades LOCALLY_REGISTERED** en el registro C5
+  (`state/connect_registry.json`): las 13 anteriores del 17 de
+  diciembre (`muse` del 2 de diciembre, roles A1–A9 del panel
+  `director`, `market-data`, `dom`, `footprint-delta`,
+  `volume-candle`, `market-structure`, `cross-market`, `validator`,
+  `sentinel`, y las identidades de reporte `supervisor`, `analyst`,
+  `moose`) **más `zelator`** (revisor independiente), cuya clave ya
+  está ISSUED/fijada. Cada uno tiene su propia clave Ed25519; las
+  semillas privadas viven fuera del repositorio
   (`~/.mqconnect-keys/`, modo 0600) y las claves públicas están
   fijadas en `src/mqconnect/issued_keys.json`.
-- **LOCALLY_REGISTERED no es LIVE_CONNECTED.** Ningún agente está
-  LIVE_CONNECTED; el registro local por sí solo no prueba un
-  intercambio en vivo verificado.
-- **Los informes firmados del supervisor funcionan y verifican.** La
-  muestra `SUPERVISOR-REPORT-SAMPLE-2026-12-17.json` verifica contra
-  la clave pública fijada del supervisor. Compruébelo usted mismo
-  (solo clave pública, sin ningún secreto):
+- **Claves del fundador y de Zelator: ISSUED/fijadas el 17 de
+  diciembre de 2026.** Según la decisión de Josue ese día (Muse crea
+  las claves de Connect; él es la aprobación final; autorización
+  7:45 AM ET), Muse generó ambas localmente; solo las mitades
+  públicas están en este repositorio
+  (`src/mqconnect/trusted_keys.json`: ancla del fundador + ancla del
+  revisor Zelator). Huella del fundador
+  `6e91e140c39ec03a8871574ae8dc84da934f5cb25f33e1bdc844e40b166e1b60`;
+  huella de Zelator
+  `bc9cdbe44214ee3087f56e1bf85c6b2f6031aca2a9b8d8db14e73570f6b99528`.
+- **LOCALLY_REGISTERED / ISSUED no es LIVE_CONNECTED.** **0 agentes
+  están LIVE_CONNECTED**; el registro local ni la fijación de claves
+  prueban un intercambio en vivo verificado. El techo de Zelator es
+  LOCALLY_REGISTERED: como revisor **no puede auto-revisar**
+  `register_live` (la auto-revisión se rechaza en el código), y el
+  registro en vivo aún requiere prueba de posesión, veredicto PASS
+  incondicional de un revisor independiente y autorización firmada
+  del fundador nombrando al agente.
+- **Los informes firmados del supervisor funcionan y verifican:**
 
       python3 scripts/verify_report.py SUPERVISOR-REPORT-SAMPLE-2026-12-17.json
       # VERIFIED role=supervisor fingerprint=83026ecd…  (salida 0)
-      # Cualquier alteración imprime FAILED y sale con 1.
 
 - **Página de estado EN/ES:** ejecute `python3 dashboard/app.py` y
-  abra `/status` (inglés) o `/status/es` (español). Ambas se generan
-  desde los registros públicos fijados — sin estado inventado.
+  abra `/status` (inglés) o `/status/es` (español), generada desde
+  los registros públicos fijados — sin estado inventado.
 
-## UNISSUED — solo por mano del fundador, por diseño
-
-- **Clave maestra del fundador: UNISSUED.** Josue la genera solo por
-  su propia mano (`FOUNDER-KEY.md`); nadie la genera por él y la mitad
-  privada nunca entra en chat, correo ni este repositorio. Hasta que
-  lo haga, `register_live` falla cerrado — correcto y seguro.
-- **Clave de Zelator: UNISSUED.** Su clave la suministra él; ningún
-  agente puede inventar ni fijar una clave por otra parte.
-
-Este trabajo de estado/verificación no emitió claves nuevas y no hay
-material secreto en este repositorio.
+No hay material secreto en este repositorio. Fijar estas claves no
+conecta nada en vivo ni autoriza operar.
 
 ## Pruebas
 
 Suite completa: `~/.venvs/connect/bin/python -m pytest tests/ -q`
-(base en main `7ebc3cc`: 182 pasadas; este cambio añade las pruebas
-e2e de clave fijada, del CLI de verificación y de estado EN/ES).
+(base en main `823a86a`: 187 pasadas; este cambio actualiza las
+pruebas de fijación fundador/Zelator, registro sembrado,
+auto-revisión y estado EN/ES).

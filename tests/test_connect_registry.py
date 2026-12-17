@@ -1,10 +1,10 @@
 """C5 Registry component: seeded identities, status honesty, the
 no-LIVE_CONNECTED invariant, and persistence.
 
-The seed is the Connect record as it stands: Muse's Ed25519 key was
-really issued Dec 2, 2026; Zelator's key has never been issued and no
-key is invented for him here. Nothing in this file claims a live
-connection for anyone.
+The seed is the Connect record as it stands: Muse issued Dec 2,
+2026; Zelator reviewer key issued/pinned Dec 17, 2026 per founder
+ruling. Both seed LOCALLY_REGISTERED (Zelator's ceiling); nothing
+here claims a live connection for anyone.
 """
 import json
 
@@ -53,14 +53,15 @@ def test_seed_muse_is_locally_registered_with_the_real_issued_key(tmp_path):
     assert reg.by_fingerprint(muse["public_key_fingerprint"])["agent_id"] == "muse"
 
 
-def test_seed_zelator_is_specified_key_unissued_not_registered(tmp_path):
+def test_seed_zelator_is_locally_registered_reviewer_ceiling(tmp_path):
     reg = _seeded(tmp_path)
     zelator = reg.get("zelator")
-    assert zelator["connection_status"] == SPECIFIED
-    assert zelator["key_status"] == KEY_UNISSUED
-    assert zelator["public_key_fingerprint"] is None
-    assert zelator["registered"] is False
-    assert reg.is_registered("zelator") is False
+    assert zelator["connection_status"] == LOCALLY_REGISTERED
+    assert zelator["key_status"] == KEY_ISSUED
+    assert zelator["public_key_fingerprint"] == (
+        "bc9cdbe44214ee3087f56e1bf85c6b2f6031aca2a9b8d8db14e73570f6b99528")
+    assert zelator["registered"] is True
+    assert reg.is_registered("zelator") is True
 
 
 def test_nothing_is_live_connected_in_the_seed(tmp_path):
@@ -115,14 +116,15 @@ def test_live_connected_cannot_be_recorded(tmp_path):
                                       evidence="we feel connected")
     # And the refused attempts changed nothing.
     assert reg.get("muse")["connection_status"] == LOCALLY_REGISTERED
-    assert reg.get("zelator")["connection_status"] == SPECIFIED
+    assert reg.get("zelator")["connection_status"] == LOCALLY_REGISTERED
 
 
 def test_status_change_requires_key_for_local_registration(tmp_path):
     reg = _seeded(tmp_path)
-    # Zelator has no key on record: he cannot be LOCALLY_REGISTERED.
+    # A SPECIFIED identity with no key cannot be LOCALLY_REGISTERED.
+    reg.add_specified("grok", "Marketing", source="roster (fixture)")
     with pytest.raises(ConnectRegistryError):
-        reg.set_connection_status("zelator", LOCALLY_REGISTERED,
+        reg.set_connection_status("grok", LOCALLY_REGISTERED,
                                   evidence="wishful thinking")
     # Downgrading Muse to SPECIFIED is recordable with evidence.
     rec = reg.set_connection_status("muse", SPECIFIED,
@@ -144,7 +146,7 @@ def test_persistence_round_trip(tmp_path):
     after = {r["agent_id"]: r for r in reloaded.all()}
     assert after == before
     assert reloaded.get("muse")["connection_status"] == LOCALLY_REGISTERED
-    assert reloaded.get("zelator")["key_status"] == KEY_UNISSUED
+    assert reloaded.get("zelator")["key_status"] == KEY_ISSUED
 
 
 def test_load_fails_closed_on_a_live_connected_claim(tmp_path):

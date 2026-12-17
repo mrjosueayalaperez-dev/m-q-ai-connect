@@ -1,1 +1,24 @@
-{"component":"MQ-AI-CONNECT TRUST ANCHORS","founder":{"identity":"josue-ayala-perez","public_key":null,"source":"No founder Ed25519 keypair exists on record as of Dec 14, 2026. The founder generates it by his own hand; only the public key is pinned here.","status":"UNISSUED"},"note":"Public keys only; private keys never enter this repository. A null public_key means UNISSUED: register_live fails closed until a real key is pinned here by a reviewed commit. Pinning a key is a founder-reviewed act recording how the key arrived; no agent may pin its own key or invent one for another party.","reviewers":{}}
+{
+  "component": "MQ-AI-CONNECT TRUST ANCHORS",
+  "founder": {
+    "identity": "josue-ayala-perez",
+    "status": "ISSUED",
+    "algorithm": "Ed25519",
+    "public_key": "S7Z2pqMCBAlMbM+ctc0XlR75vC1JGimIRZ2Zs9qi6Tg=",
+    "fingerprint": "6e91e140c39ec03a8871574ae8dc84da934f5cb25f33e1bdc844e40b166e1b60",
+    "issued": "2026-12-17",
+    "source": "Founder ruling Dec 17 2026 (Muse makes the Connect keys; Josue final approval; go-ahead 7:45 AM ET): generated locally by Muse, private seed in ~/.mqconnect-keys 0600, public pinned as founder trust anchor. Pinning authorizes no live connection or trading"
+  },
+  "reviewers": {
+    "zelator": {
+      "identity": "zelator",
+      "status": "ISSUED",
+      "algorithm": "Ed25519",
+      "public_key": "Gqnn2QvxClPsFKEsPYQSTyetgFmCtdfv/2oBPw/2ZPk=",
+      "fingerprint": "bc9cdbe44214ee3087f56e1bf85c6b2f6031aca2a9b8d8db14e73570f6b99528",
+      "issued": "2026-12-17",
+      "source": "Founder ruling Dec 17 2026 (Muse makes the Connect keys; Josue final approval; go-ahead 7:45 AM ET): generated locally by Muse, private seed in ~/.mqconnect-keys 0600, public pinned. Reviewer role; ceiling LOCALLY_REGISTERED, cannot self-review register_live, not LIVE_CONNECTED"
+    }
+  },
+  "note": "Public keys only; private keys never enter this repository. Founder + Zelator reviewer anchors ISSUED/pinned Dec 17 2026 per founder ruling (Muse generated locally, Josue final approval). Pinning is not LIVE_CONNECTED: register_live still requires proof of possession, unconditional PASS verdict from an independent reviewer (Zelator cannot self-review), and signed founder authorization naming the agent. 0 LIVE_CONNECTED."
+}

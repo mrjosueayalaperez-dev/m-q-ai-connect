@@ -6,7 +6,11 @@ def test_all_roles_pinned_issued():
     issued = json.loads((ROOT/"src/mqconnect/issued_keys.json").read_text())
     for role in ROLES:
         assert issued[role]["status"] == "ISSUED" and len(issued[role]["fingerprint"]) == 64
-    assert issued["zelator"]["status"] == "UNISSUED"  # his key is his to supply
+    # Founder + Zelator issued/pinned Dec 17 2026 (founder ruling)
+    assert issued["zelator"]["status"] == "ISSUED"
+    assert issued["zelator"]["fingerprint"] == "bc9cdbe44214ee3087f56e1bf85c6b2f6031aca2a9b8d8db14e73570f6b99528"
+    assert issued["founder"]["status"] == "ISSUED"
+    assert issued["founder"]["fingerprint"] == "6e91e140c39ec03a8871574ae8dc84da934f5cb25f33e1bdc844e40b166e1b60"
 def test_signed_report_verifies_and_tamper_fails(tmp_path):
     from mqconnect.identity import KeyStore
     store = KeyStore(tmp_path); store.generate("supervisor")

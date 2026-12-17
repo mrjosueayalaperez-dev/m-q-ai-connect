@@ -2,7 +2,8 @@
 the verify CLI, and the EN/ES status page (Dec 17, 2026).
 
 No private key is read here: verification uses only the public key
-pinned in src/mqconnect/issued_keys.json. Founder/Zelator stay UNISSUED.
+pinned in src/mqconnect/issued_keys.json. Founder/Zelator ISSUED/pinned
+Dec 17, 2026; 0 LIVE_CONNECTED.
 """
 import copy
 import importlib.util
@@ -49,22 +50,26 @@ def test_verify_cli_exit_codes(tmp_path):
     assert missing.returncode == 2
 
 
-def test_status_truth_locally_registered_vs_unissued():
+def test_status_truth_locally_registered_vs_issued_anchors():
     st = build_status()
     assert "supervisor" in st["locally_registered"]
-    assert len(st["locally_registered"]) == 13  # Muse + 12 Dec-17 roles
+    assert "zelator" in st["locally_registered"]  # reviewer, ceiling local
+    assert len(st["locally_registered"]) == 14  # earlier 13 + zelator
     assert st["live_connected"] == []  # local != live, claimed nowhere
-    assert st["unissued_anchors"] == ["founder", "zelator"]
-    assert st["founder_status"] == "UNISSUED"
-    assert st["zelator_status"] == "UNISSUED"
+    assert st["unissued_anchors"] == []
+    assert st["founder_status"] == "ISSUED"
+    assert st["zelator_status"] == "ISSUED"
+    assert st["founder_fingerprint"] == "6e91e140c39ec03a8871574ae8dc84da934f5cb25f33e1bdc844e40b166e1b60"
+    assert st["zelator_fingerprint"] == "bc9cdbe44214ee3087f56e1bf85c6b2f6031aca2a9b8d8db14e73570f6b99528"
     assert st["mode"] == "PAPER_WATCH_ONLY"
 
 
 def test_status_page_en_es():
     en, es = render_status_html("en"), render_status_html("es")
     for page in (en, es):
-        assert "LOCALLY_REGISTERED" in page and "UNISSUED" in page
+        assert "LOCALLY_REGISTERED" in page and "ISSUED" in page
         assert "supervisor" in page and "Zelator" in page
+        assert "bc9cdbe4" in page and "6e91e140" in page
     assert "Paper / watch only" in en and "No agent is LIVE_CONNECTED" in en
     assert "Solo papel" in es and "Ningún agente" in es
 
@@ -76,4 +81,4 @@ def test_dashboard_status_routes():
     spec.loader.exec_module(app)
     assert "/status" in app.ROUTES and "/status/es" in app.ROUTES
     assert "LOCALLY_REGISTERED" in app.ROUTES["/status"]()
-    assert "UNISSUED" in app.ROUTES["/status/es"]()
+    assert "ISSUED" in app.ROUTES["/status/es"]()

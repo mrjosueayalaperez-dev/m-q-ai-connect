@@ -2,7 +2,7 @@
 (hardened Dec 13 + Dec 14, 2026 per Zelator CONDITIONAL PASSes:
 detached founder + reviewer signatures verified against pinned trust
 anchors, reload revalidation). Synthetic test identities only; no
-real agent registered live; Zelator stays SPECIFIED/KEY_UNISSUED."""
+real agent registered live; Zelator ceiling LOCALLY_REGISTERED, cannot self-review."""
 import hashlib
 import json
 import os
@@ -81,8 +81,11 @@ def test_register_live_happy_path_and_reload(registry, tmp_path):
 
 
 def test_register_live_refuses_specified(registry, tmp_path):
+    registry.add_specified("specified-agent", "Specified Role",
+                           source="fixture")
     with pytest.raises(ConnectRegistryError):
-        registry.register_live("zelator", **_evidence(tmp_path, "zelator"))
+        registry.register_live("specified-agent",
+                               **_evidence(tmp_path, "specified-agent"))
 
 
 def test_register_live_refuses_unknown(registry, tmp_path):
@@ -190,11 +193,31 @@ def test_rollback_refuses_when_not_live(registry):
         registry.rollback_live("test-agent", evidence="nothing to roll back")
 
 
-def test_zelator_untouched_by_all_this(registry):
+def test_zelator_ceiling_locally_registered_not_live(registry):
     z = registry.get("zelator")
-    assert z["connection_status"] == SPECIFIED
-    assert z["key_status"] == "KEY_UNISSUED"
-    assert z["public_key_fingerprint"] is None
+    assert z["connection_status"] == LOCALLY_REGISTERED
+    assert z["key_status"] == "ISSUED"
+    assert z["public_key_fingerprint"] == "bc9cdbe44214ee3087f56e1bf85c6b2f6031aca2a9b8d8db14e73570f6b99528"
+
+
+def test_zelator_cannot_self_review_register_live(tmp_path):
+    # Synthetic zelator identity + synthetic trusted anchors: even with
+    # otherwise-valid evidence, reviewer == agent is refused.
+    reg = ConnectRegistry(tmp_path / "reg.json", trusted_keys={
+        "founder_public_key": TRUSTED["founder_public_key"],
+        "reviewer_public_keys": {
+            "zelator": b64e(ed25519_public_key(REVIEWER_SEED))}})
+    reg.register_local("zelator", "Strategy & Independent Review",
+                       public_key_fingerprint=FP,
+                       evidence="synthetic test key channel")
+    ev = _evidence(tmp_path, "zelator")
+    ev["verdict"]["reviewer"] = "zelator"
+    ev["verdict"]["signature"] = b64e(ed25519_sign(
+        REVIEWER_SEED, verdict_signing_bytes(
+            "zelator", FP, "PASS", "zelator", ev["verdict"]["sha256"])))
+    with pytest.raises(ConnectRegistryError, match="independent"):
+        reg.register_live("zelator", **ev)
+    assert reg.get("zelator")["connection_status"] == LOCALLY_REGISTERED
 
 
 # -- Dec 14, 2026: authenticated founder + reviewer, reload revalidation --
@@ -268,15 +291,17 @@ def test_self_review_refused(registry, tmp_path):
         registry.register_live("test-agent", **ev)
 
 
-def test_unissued_founder_anchor_fails_closed(tmp_path):
-    # Default trust anchors ship UNISSUED: even perfectly signed
-    # synthetic evidence cannot register against them.
+def test_synthetic_evidence_fails_against_pinned_anchors(tmp_path):
+    # Default anchors are the real pinned founder/Zelator keys
+    # (Dec 17, 2026): synthetic test signatures / reviewer do not
+    # verify against them, so registration fails closed.
     reg = ConnectRegistry.seeded(tmp_path / "connect_registry.json")
     reg.register_local("test-agent", "Test Role",
                        public_key_fingerprint=FP,
                        evidence="synthetic test key channel")
-    with pytest.raises(ConnectRegistryError, match="no trusted"):
+    with pytest.raises(ConnectRegistryError):
         reg.register_live("test-agent", **_evidence(tmp_path))
+    assert reg.get("test-agent")["connection_status"] == LOCALLY_REGISTERED
 
 
 def test_reload_rehashes_artifacts(registry, tmp_path):
@@ -325,7 +350,7 @@ def test_reload_reverifies_founder_signature(registry, tmp_path):
 def test_reload_without_trust_anchors_fails_closed(registry, tmp_path):
     registry.register_live("test-agent", **_evidence(tmp_path))
     with pytest.raises(ConnectRegistryError, match="revalidation"):
-        ConnectRegistry(registry.path)  # default anchors UNISSUED
+        ConnectRegistry(registry.path)  # default = pinned real anchors
 
 
 def test_reload_with_wrong_anchor_fails_closed(registry, tmp_path):
