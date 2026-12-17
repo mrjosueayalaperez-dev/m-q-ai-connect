@@ -21,8 +21,8 @@ Full detail: [STATUS.md](STATUS.md) · [STATUS.es.md](STATUS.es.md)
   per-role keys issued Dec 17, 2026 — plus `zelator`, independent
   reviewer; public keys pinned in `src/mqconnect/issued_keys.json`,
   private seeds outside the repo). LOCALLY_REGISTERED is **not**
-  LIVE_CONNECTED — **0 agents are live-connected** and none is
-  claimed operational on local evidence.
+  LIVE_CONNECTED — **0 agents are live-connected**; no external
+  live connection is claimed on local evidence.
 - **Founder master key and Zelator reviewer key: ISSUED/pinned**
   Dec 17, 2026 per Josue's ruling (Muse generated locally, Josue
   final approval; anchors in `src/mqconnect/trusted_keys.json`, see
@@ -30,6 +30,11 @@ Full detail: [STATUS.md](STATUS.md) · [STATUS.es.md](STATUS.es.md)
   cannot self-review `register_live`; pinning connects nothing live.
 - Signed supervisor reports verify against the pinned supervisor key:
   `python3 scripts/verify_report.py SUPERVISOR-REPORT-SAMPLE-2026-12-17.json`
+- **Local supervisor loop operational** (Dec 17, 2026 proof:
+  `SUPERVISOR-LOOP-PROOF-2026-12-17.json`, 3 watch-only GETs, signed,
+  pinned-verified, tamper fails). Run it:
+  `python3 scripts/supervisor_loop.py --iterations 3 --interval 5`.
+  A local loop is **not** an external LIVE_CONNECTED registration.
 - Rev5 specification: ADOPTED Dec 2, 2026, frozen as reference
   (`reference/rev5/`, fingerprints verified — see
   `reference/VERIFICATION.md`).

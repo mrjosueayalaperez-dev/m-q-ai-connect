@@ -43,6 +43,21 @@ automatización con dinero real.
       python3 scripts/verify_report.py SUPERVISOR-REPORT-SAMPLE-2026-12-17.json
       # VERIFIED role=supervisor fingerprint=83026ecd…  (salida 0)
 
+- **Bucle local del supervisor: OPERATIVO (prueba del 17 de
+  diciembre de 2026).**
+  `python3 scripts/supervisor_loop.py --iterations 3 --interval 5`
+  ejecutó 3 GET de solo observación del estado del panel paper;
+  cada informe fue firmado con la clave del rol supervisor,
+  verificado contra la clave pública fijada, y una copia alterada
+  falló la verificación. Prueba:
+  `SUPERVISOR-LOOP-PROOF-2026-12-17.json` (PAPER, sin posición,
+  P&L diario +$96.00, automatización en pausa, conectividad
+  NOT_CONNECTED alertada con honestidad — la verdad del feed en
+  vivo sigue sin probarse). **Un bucle local no es un
+  LIVE_CONNECTED externo:** 0 agentes están LIVE_CONNECTED y las
+  puertas de `register_live` (prueba de posesión, PASS
+  incondicional independiente, autorización firmada del fundador)
+  no cambian.
 - **Página de estado EN/ES:** ejecute `python3 dashboard/app.py` y
   abra `/status` (inglés) o `/status/es` (español), generada desde
   los registros públicos fijados — sin estado inventado.
@@ -53,6 +68,5 @@ conecta nada en vivo ni autoriza operar.
 ## Pruebas
 
 Suite completa: `~/.venvs/connect/bin/python -m pytest tests/ -q`
-(base en main `823a86a`: 187 pasadas; este cambio actualiza las
-pruebas de fijación fundador/Zelator, registro sembrado,
-auto-revisión y estado EN/ES).
+(base en main `a152e0d` / PR #12: 188 pasadas; este cambio añade
+pruebas del bucle del supervisor y del estado EN/ES honesto).
