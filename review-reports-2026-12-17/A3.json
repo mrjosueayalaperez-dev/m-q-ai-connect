@@ -1,0 +1,27 @@
+{
+  "role": "dom",
+  "report": {
+    "agent_id": "A3",
+    "role": "dom",
+    "verdict": "FORMAT_ONLY",
+    "status": "ESTIMATED",
+    "summary": "DOM is an ESTIMATED tape ladder from 1m bars, honestly labeled ESTIMATED_TAPE_NOT_DEPTH; it is not true depth and must never be read as an order book.",
+    "evidence": [
+      "Live: A3 status ESTIMATED, 1 DOM_ESTIMATED_TAPE record, is_true_depth=false, depth_available=false, EN/ES not-depth labels",
+      "Dashboard PR #63 A3 DOM estimated tape; label honesty verified in-cycle by A8 checks"
+    ],
+    "gaps": [
+      "No Level 2 / order-book feed connected; true DOM depth NOT_BUILT until a depth source exists",
+      "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+    ],
+    "generated_at": "2026-12-17T13:29:54+00:00",
+    "paper_only": true,
+    "supporting_only": true,
+    "trade_permission": false,
+    "dashboard_main": "c26f0b1",
+    "connect_main": "a7de81b",
+    "source": "live /api/agent-context + /api/gamma-context Dec 17 2026; Connect capability matrix (supervisor, per-role keys, signed reports, 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED)"
+  },
+  "signature": "8kZytSVptKNCQ0LZARzhBAzA9Y3K0TCEK9OiGduOQaMffKP+HqO1ALvhXKN1v5N66TkR4KyS1JkuB4SW40oADw==",
+  "fingerprint": "dbdc3f2c0e1672bd2a2a43df7255dc8d04c0a4b58cc6f75ae352854055953bd1"
+}

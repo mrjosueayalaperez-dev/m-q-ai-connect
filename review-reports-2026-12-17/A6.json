@@ -1,0 +1,27 @@
+{
+  "role": "market-structure",
+  "report": {
+    "agent_id": "A6",
+    "role": "market-structure",
+    "verdict": "CONDITIONAL_PASS",
+    "status": "OK_DELAYED",
+    "summary": "Gamma context is live delayed: OK_DELAYED from FlashAlpha previous-session snapshot (SHORT_GAMMA, flip 657.75 QQQ / ~27771 NQ est.), supporting only; CBOE leg blocked, fallback honest.",
+    "evidence": [
+      "Live /api/gamma-context Dec 17: status OK_DELAYED, source flashalpha_free_summary, as_of 2026-12-17T00:20Z, call_wall 650 / put_wall 630, attempts cboe=HTTPStatusError then flashalpha=OK",
+      "Agent-context A6 WIRED_ELSEWHERE pointing at /api/gamma-context; PRs #59-#61 gamma + fallback merged"
+    ],
+    "gaps": [
+      "Previous-session delayed snapshot, not intraday gamma; CBOE blocked from Render; levels are context, trade_permission=false",
+      "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+    ],
+    "generated_at": "2026-12-17T13:29:54+00:00",
+    "paper_only": true,
+    "supporting_only": true,
+    "trade_permission": false,
+    "dashboard_main": "c26f0b1",
+    "connect_main": "a7de81b",
+    "source": "live /api/agent-context + /api/gamma-context Dec 17 2026; Connect capability matrix (supervisor, per-role keys, signed reports, 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED)"
+  },
+  "signature": "lDSdNbop9xFvEIUs9Q2Jdnb31gyf2+pyFglSMD21tbuaeUmEO/B6r8zU0hwF7oQXYmXh9wykuNPy291IbclwAw==",
+  "fingerprint": "e4ce40af4a4ff093040a916139a67ea5665644d037fc37c5b3bb5cd271592376"
+}

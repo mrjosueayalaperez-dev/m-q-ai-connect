@@ -1,0 +1,27 @@
+{
+  "role": "validator",
+  "report": {
+    "agent_id": "A8",
+    "role": "validator",
+    "verdict": "CONDITIONAL_PASS",
+    "status": "DISCREPANCY",
+    "summary": "Validator is doing its job \u2014 it found a real discrepancy: 7 records (3 DISCREPANCY / 4 CONFIRMED), claims checked 1/1, confirmed 0, discrepancy 1 (stale-as-fresh source bar). The discrepancy is in the validated data, and A8 surfaces it with detail instead of passing it.",
+    "evidence": [
+      "Live: A8 status DISCREPANCY, coverage claims_made=1 claims_checked=1 claims_confirmed=0 claims_discrepancy=1; checks_run confidence_caps, envelope_completeness, label_honesty, provenance, source_freshness, timestamp_session",
+      "Discrepancy detail: newest supplied source bar closed 08:20:46 ET flagged stale-as-fresh; PR #64 added discrepancy_detail EN/ES"
+    ],
+    "gaps": [
+      "Underlying stale-bar discrepancy unresolved in the feed cycle; validator coverage is 1 claim this cycle, not full-surface proof",
+      "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+    ],
+    "generated_at": "2026-12-17T13:29:54+00:00",
+    "paper_only": true,
+    "supporting_only": true,
+    "trade_permission": false,
+    "dashboard_main": "c26f0b1",
+    "connect_main": "a7de81b",
+    "source": "live /api/agent-context + /api/gamma-context Dec 17 2026; Connect capability matrix (supervisor, per-role keys, signed reports, 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED)"
+  },
+  "signature": "b/TaibepF1LI5qR5JFHd0grj+OEDNJgWLJN9DuYHJbg1eHO4iHfipqKYRjo1G7RXj0gx/WZRdCHTV9iKLNBqCg==",
+  "fingerprint": "e7d275e0814c38c22ad7c4a9753001c02fbf927b2dd7c540532691c0c075b2c9"
+}

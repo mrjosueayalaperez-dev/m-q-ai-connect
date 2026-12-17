@@ -109,10 +109,10 @@ def capability_matrix(status: dict | None = None) -> list[dict]:
                 "SUPERVISOR-REPORT-SAMPLE-2026-12-17.json verifies "
                 "against the pinned supervisor key",
             ],
-            "gap": "Only the supervisor has a committed signed-report "
-                   "proof so far; A1-A9 signed reports are what this "
-                   "packet intakes and judges — until they arrive "
-                   "verified, agent claims are unverified.",
+            "gap": "A1-A9 signed review reports are committed under "
+                   "review-reports-2026-12-17/ and intaked by this "
+                   "packet; a verified signature proves authorship, "
+                   "not truth, and not a live connection.",
         },
         {
             "capability": "Registry (C5, local record)",

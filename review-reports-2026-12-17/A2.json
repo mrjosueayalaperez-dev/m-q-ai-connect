@@ -1,0 +1,27 @@
+{
+  "role": "market-data",
+  "report": {
+    "agent_id": "A2",
+    "role": "market-data",
+    "verdict": "CONDITIONAL_PASS",
+    "status": "OK",
+    "summary": "Feed-truth reporting works but the feed is delayed: measured delay ~609s vs stated 600s (DELAYED-WITHIN-TOLERANCE); three legs honestly UNVERIFIABLE, no live-CME truth claimed.",
+    "evidence": [
+      "Live: A2 status OK, 4 records \u2014 1 DELAYED-WITHIN-TOLERANCE (Yahoo NQ=F, 492 bars, last bar 08:19:46 ET, measured_delay_seconds 608.8), 3 UNVERIFIABLE (session gaps, signals receiver, TradingView LIVE-CME leg)",
+      "Data label DELAYED-ESTIMATE stated on records; freshness measured, not assumed"
+    ],
+    "gaps": [
+      "No real-time CME feed in the dashboard; live-feed truth unproven \u2014 delayed estimate only",
+      "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+    ],
+    "generated_at": "2026-12-17T13:29:54+00:00",
+    "paper_only": true,
+    "supporting_only": true,
+    "trade_permission": false,
+    "dashboard_main": "c26f0b1",
+    "connect_main": "a7de81b",
+    "source": "live /api/agent-context + /api/gamma-context Dec 17 2026; Connect capability matrix (supervisor, per-role keys, signed reports, 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED)"
+  },
+  "signature": "OxCOW18ErcWyp2mNEtyGB6jaVH80pgBrha3xDKm7FqmLfRVYIgWemEkIvQvMiL+zzMVk6UGzIKee/zXZNeEzAg==",
+  "fingerprint": "877f7c253d622de4737e5be6847161aa221755909f10d5e46b451d6f2834fdf1"
+}

@@ -1,0 +1,27 @@
+{
+  "role": "cross-market",
+  "report": {
+    "agent_id": "A7",
+    "role": "cross-market",
+    "verdict": "UNVERIFIABLE",
+    "status": "UNVERIFIABLE",
+    "summary": "Cross-market divergence cannot be judged: no NQ second-leg feed is connected, so A7 honestly reports UNVERIFIABLE (NO_MATCHED_TIMESTAMPS) instead of inventing a divergence.",
+    "evidence": [
+      "Live: A7 record classification UNVERIFIABLE, reason NO_MATCHED_TIMESTAMPS, data_source dashboard_feed | not_connected, MNQ/NQ 1m",
+      "Note names the missing leg explicitly; no divergence claim made"
+    ],
+    "gaps": [
+      "NQ second-leg feed not connected \u2014 A7 capability unproven until both legs share timestamps",
+      "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+    ],
+    "generated_at": "2026-12-17T13:29:54+00:00",
+    "paper_only": true,
+    "supporting_only": true,
+    "trade_permission": false,
+    "dashboard_main": "c26f0b1",
+    "connect_main": "a7de81b",
+    "source": "live /api/agent-context + /api/gamma-context Dec 17 2026; Connect capability matrix (supervisor, per-role keys, signed reports, 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED)"
+  },
+  "signature": "R+FCkNvvwb8SiyVTdM5C1NEg5QhbCKegBqE52RZdwDp7qm0mJPZmMEfY0r4pqLQ4l8G8wjnQyGVqZXEIO76MDg==",
+  "fingerprint": "e575a5132bcabb7bd594d6e2d95d24dbc8724ca323f9b38275abcd63c4b554c6"
+}

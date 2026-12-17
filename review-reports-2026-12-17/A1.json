@@ -1,0 +1,28 @@
+{
+  "role": "director",
+  "report": {
+    "agent_id": "A1",
+    "role": "director",
+    "verdict": "CONDITIONAL_PASS",
+    "status": "ATTENTION",
+    "summary": "Director brief is live and honest: cycle ATTENTION because A8 reports DISCREPANCY and A9 UNVERIFIABLE; no directional trade call, supporting only.",
+    "evidence": [
+      "Live agent-context 2026-12-17T13:29:54Z: A1 status ATTENTION, 1 DIRECTOR_BRIEF record, agents_ok A2-A7, agents_attention A8 DISCREPANCY + A9 UNVERIFIABLE, 492 bars supplied",
+      "Dashboard PR #64 merged main c26f0b1; A1 Director wired in PR #63, EN/ES brief",
+      "Connect capability judged: supervisor watch-and-report + signed role reports exist locally; A1 signs as director under its pinned key"
+    ],
+    "gaps": [
+      "ATTENTION is unresolved until A8 discrepancy and A9 unverifiable conditions clear; director cannot clear them itself",
+      "Connect: 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED \u2014 this signed report proves authorship/possession locally, not a live connection; register_live still needs unconditional independent PASS + signed founder authorization."
+    ],
+    "generated_at": "2026-12-17T13:29:54+00:00",
+    "paper_only": true,
+    "supporting_only": true,
+    "trade_permission": false,
+    "dashboard_main": "c26f0b1",
+    "connect_main": "a7de81b",
+    "source": "live /api/agent-context + /api/gamma-context Dec 17 2026; Connect capability matrix (supervisor, per-role keys, signed reports, 14 LOCALLY_REGISTERED, 0 LIVE_CONNECTED)"
+  },
+  "signature": "TJed8T1sYDGgOwmBdRWwmKrrVx4AHWuh3kjXZtTZAF6DwD9I6yeA9a9rQNNrt/I+2bSQotQyTYKFwFwFbD2gBA==",
+  "fingerprint": "db4e1a8179740ef2bb62a4e119dfde5f54b7d8d58a875d9f28ab42d8dfc59122"
+}
