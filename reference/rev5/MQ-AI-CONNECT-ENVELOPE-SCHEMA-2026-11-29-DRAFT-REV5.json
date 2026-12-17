@@ -1,0 +1,375 @@
+{
+  "$id": "https://mq-ai-connect.local/schemas/envelope-2026-11-29.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "VERDICT"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "verdict"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "not": {
+              "const": "VERDICT"
+            }
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "verdict"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "claim_scope": {
+            "const": "component"
+          }
+        },
+        "required": [
+          "claim_scope"
+        ]
+      },
+      "then": {
+        "required": [
+          "component_status",
+          "component_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "is_reissue": {
+            "const": true
+          }
+        },
+        "required": [
+          "is_reissue"
+        ]
+      },
+      "then": {
+        "required": [
+          "supersedes_message_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "author": {
+            "const": "Muse"
+          }
+        },
+        "required": [
+          "author"
+        ]
+      },
+      "then": {
+        "properties": {
+          "message_id": {
+            "pattern": "^MUSE-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "author": {
+            "const": "Zelator"
+          }
+        },
+        "required": [
+          "author"
+        ]
+      },
+      "then": {
+        "properties": {
+          "message_id": {
+            "pattern": "^ZELATOR-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "author": {
+            "const": "Moose"
+          }
+        },
+        "required": [
+          "author"
+        ]
+      },
+      "then": {
+        "properties": {
+          "message_id": {
+            "pattern": "^MOOSE-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "claim_scope": {
+            "const": "packet"
+          }
+        },
+        "required": [
+          "claim_scope"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "component_ref"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "claim_scope": {
+            "const": "packet"
+          }
+        },
+        "required": [
+          "claim_scope"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "component_status"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_class": {
+            "const": "ci"
+          }
+        },
+        "required": [
+          "evidence_class"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload_ref": {
+            "pattern": "^https://\\S+$"
+          },
+          "subject": {
+            "pattern": "CI system: [A-Za-z0-9]"
+          }
+        },
+        "required": [
+          "subject",
+          "payload_ref"
+        ]
+      }
+    }
+  ],
+  "description": "JSON Schema (draft-07) for the canonical M&Q AI CONNECT packet data defined in section 2 of MQ-AI-CONNECT-COMBINED-INTERFACE-SPEC-DRAFT-2026-11-29.md. The human-readable packet is the founder-relay presentation; this machine-readable representation is GENERATED from the same canonical data, never hand-maintained separately (Zelator Q2). Enumeration values use the specification's canonical spaced spellings exactly (spec section 3 is the single source of truth for both documents). Status of the parent specification: DRAFT \u2014 PENDING FOUNDER ADOPTION; this schema authorizes nothing. Correction round Nov 29, 2026: Zelator's five CONDITIONAL PASS conditions addressed (canonical vocabulary unified; component_status enforced for component-level claims; supersedes_message_id reissue chain; author/message-ID prefix binding; verdict prohibited on non-VERDICT packets). Correction round 2 (Nov 29, 2026): component_ref added \u2014 mandatory for component-level claims, prohibited for packet-level claims. The reissue distinct-ID rule (message_id must differ from supersedes_message_id) is a semantic validation-layer rule (spec section 7): draft-07 cannot express it, so this schema does not claim to enforce it; the reference validator enforces it as SEMANTIC-RULE: reissue-distinct-id. Correction round 3 (Nov 29, 2026): component_status is now PROHIBITED whenever claim_scope is 'packet' (enforced by an allOf conditional mirroring component_ref), closing the consistency gap Zelator identified — the field was previously required for component claims but not prohibited on packet-level claims, and it was missing from the specification's section 2 canonical field table (now field 15 of 17). Revision draft Rev5 (Dec 2, 2026, built on the Rev4 draft): disposition E-04 of the Nov 30, 2026 disposition brief is implemented as a SCHEMA RESTRICTION — a tenth allOf conditional admits evidence_class 'ci' only when the packet identifies the CI system in subject (stated form: 'CI system: <name>') and carries an https URL as payload_ref identifying the independently inspectable run. The specification's section 4 condition is unchanged; the schema is brought into line with it. Disposition E-05 (deployment naming) is implemented in the companion draft validator as SEMANTIC-RULE: deployment-naming, following the reissue-distinct-id precedent, and is deliberately NOT enforced in this schema. This draft is NOT adopted: the Round 3 schema (SHA-256 841e8f1df2fad14b8fe398db11624dcbdf185ff8baed18cdb86ab712bf6ae0d9) remains the frozen reference, and the Rev4 draft schema remains byte-identical to it.",
+  "example_packet": {
+    "addressee": "Zelator",
+    "alternate_route": "Component patch g-correction-round1-supplement.patch (SHA-256 d75940975fcf313258831db4bbe0817d876ecac2d2a2854fc6fcb975449b2f30) and note file delivered separately if the ZIP cannot be relayed",
+    "author": "Muse",
+    "claim_scope": "packet",
+    "decision_asked": "Return ONE consolidated verdict on the corrected candidate \u2014 remaining blockers in a single list, or a pass.",
+    "evidence_class": "builder-reproduced",
+    "message_id": "MUSE-2026-11-28-02c8cce5-ae72-4a95-b59b-1f1c2bf68004",
+    "payload_ref": "CORRECTION-ROUND-1-SUPPLEMENT-FILES-2026-11-28.zip",
+    "payload_sha256": "cda0e39a11e990dcaeb483a7e76b8a72a8f5c09664973ee3fedc7a5bf9749f8a",
+    "review_by": "Before any founder merge decision",
+    "status": "LOCALLY TESTED",
+    "subject": "Correction Round 1 supplement \u2014 bridge-isolation regression tests on candidate tip 1c56c4f6",
+    "task_type": "EVIDENCE",
+    "timestamp": "2026-11-28T20:14:00-05:00"
+  },
+  "example_packet_note": "The example below is the real Correction Round 1 Supplement exchange of Nov 28, 2026, re-expressed under the spec's UUID message-ID scheme: the historical packet used the draft's sequential ID MUSE-2026-11-28-CR1S; the UUID form is used here solely so the example validates against this schema. Its evidence class was labeled 'Muse-reproduced' in Muse's draft and is carried here under the canonical class name 'builder-reproduced'. Its status uses the canonical spaced spelling 'LOCALLY TESTED', and it declares claim_scope 'packet' (the claim concerns the delivered package as a whole, so no component_status is required).",
+  "properties": {
+    "addressee": {
+      "description": "The single agent (or the founder) the packet is for.",
+      "enum": [
+        "Muse",
+        "Zelator",
+        "Moose",
+        "Founder"
+      ],
+      "type": "string"
+    },
+    "alternate_route": {
+      "description": "How the same work reaches the addressee if the primary route fails (e.g. file re-issued under a new link; raw fingerprint in plain text when labeled links do not survive relay).",
+      "minLength": 1,
+      "type": "string"
+    },
+    "author": {
+      "description": "Canonical author name only. The author must agree with the message_id prefix (enforced by the allOf conditionals: Muse -> MUSE-, Zelator -> ZELATOR-, Moose -> MOOSE-).",
+      "enum": [
+        "Muse",
+        "Zelator",
+        "Moose"
+      ],
+      "type": "string"
+    },
+    "claim_scope": {
+      "description": "Claim-scope discriminator (spec sections 2-3). 'packet' = the claim concerns the packet/payload as a whole. 'component' = the claim is component-level (it asserts the status of one named component of the work), and then component_status AND component_ref are MANDATORY, while component_ref AND component_status are each PROHIBITED for 'packet' claims (all enforced by the allOf conditionals). Every packet declares its scope.",
+      "enum": [
+        "packet",
+        "component"
+      ],
+      "type": "string"
+    },
+    "component_ref": {
+      "description": "Identifier of the one named component a component-level claim asserts status about (spec sections 2-3). MANDATORY whenever claim_scope is 'component' and PROHIBITED whenever claim_scope is 'packet' (both enforced by the allOf conditionals). A component claim without component_ref asserts a status about nothing identifiable and must not travel.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "component_status": {
+      "description": "The single honest status of a component-level claim, carried alongside the packet-level status rung. Mandatory whenever claim_scope is 'component' and PROHIBITED whenever claim_scope is 'packet' (both enforced by the allOf conditionals), alongside component_ref, which identifies the component this status describes; exactly one of the canonical spaced values. A packet-level claim has no single component for this status to describe, so the field does not appear on it (spec sections 2-3; prohibition added in correction round 3).",
+      "enum": [
+        "VERIFIED",
+        "MISSING",
+        "NEEDS TESTING",
+        "PROPOSED"
+      ],
+      "type": "string"
+    },
+    "decision_asked": {
+      "description": "The SINGLE decision the addressee is asked to make, or the literal string NONE.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "evidence_class": {
+      "description": "Exactly one evidence class (spec section 4). builder-reproduced is the class Muse's draft labeled 'Muse-reproduced'. ci counts as a production source only when a real CI system exists and is independently inspectable. REV5 DRAFT RESTRICTION (disposition E-04): that condition is enforced by an allOf conditional in this draft schema — a packet declaring evidence_class 'ci' is schema-valid ONLY when its subject identifies the CI system in the stated form 'CI system: <name>' AND its payload_ref is an https URL identifying the independently inspectable run; a 'ci' packet lacking either is schema-INVALID. Until a real, inspectable CI system exists, no sender can truthfully satisfy the gate, which is the section 4 condition ('unavailable, not merely unused') expressed in the schema layer. deployment evidence must name the actual environment and deployed revision (in subject/payload); a local test is never deployment evidence. The deployment naming condition is enforced in the validator's semantic layer (SEMANTIC-RULE: deployment-naming, disposition E-05), not in this schema. Classes are never blended.",
+      "enum": [
+        "builder-reported",
+        "builder-reproduced",
+        "independently-reproduced",
+        "ci",
+        "deployment",
+        "founder-approved"
+      ],
+      "type": "string"
+    },
+    "is_reissue": {
+      "description": "Explicit reissue marker (spec section 7). Set to true when this packet reissues an earlier (stale) packet. Absence means the packet is not a reissue. Whenever is_reissue is true, supersedes_message_id is MANDATORY (enforced by the allOf conditional).",
+      "type": "boolean"
+    },
+    "message_id": {
+      "description": "Author-prefixed UUID identifier (Zelator Q6): uppercase canonical author name, issue date, UUID. Gives every author an independent ID namespace. The prefix must match the author field (enforced by the allOf conditionals). A quoted message_id inside another packet is a reference, not a new message.",
+      "pattern": "^(MUSE|ZELATOR|MOOSE)-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+      "type": "string"
+    },
+    "payload_ref": {
+      "description": "File path or URI of the deliverable. The payload is a file, never pasted fragments.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "payload_sha256": {
+      "description": "Full SHA-256 of the payload file. A fingerprint match proves document integrity only \u2014 never correctness, and never authorship (Zelator Q6).",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "review_by": {
+      "description": "When the packet goes stale: an ISO 8601 date-time, or a named decision gate (e.g. 'Before any founder merge decision'). A stale packet is NOT AUTHORIZED FOR NEW ACTION but remains valid historical evidence (Zelator Q7).",
+      "minLength": 1,
+      "type": "string"
+    },
+    "status": {
+      "description": "Exactly one rung of the status ladder (spec section 3), in the canonical spaced spelling. Passing one rung never establishes the next. A verdict never implies a status rung.",
+      "enum": [
+        "BUILT",
+        "LOCALLY TESTED",
+        "LIVE-CONNECTED",
+        "OPERATIONALLY TESTED",
+        "INDEPENDENTLY EVALUATED"
+      ],
+      "type": "string"
+    },
+    "subject": {
+      "description": "One line naming the artifact and its exact revision (commit, version, date).",
+      "minLength": 1,
+      "type": "string"
+    },
+    "supersedes_message_id": {
+      "description": "The message_id of the original (stale) packet this packet reissues (spec section 7). Optional in general; MANDATORY whenever is_reissue is true (enforced by the allOf conditional). Forms the auditable chain: original packet -> stale packet -> replacement packet. Semantic rule (spec section 7): on a reissue, message_id must NOT equal supersedes_message_id. Draft-07 JSON Schema cannot express cross-property inequality, so this schema deliberately does NOT enforce that rule; it is enforced by the packet validation layer (reference validator rule SEMANTIC-RULE: reissue-distinct-id).",
+      "pattern": "^(MUSE|ZELATOR|MOOSE)-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+      "type": "string"
+    },
+    "task_type": {
+      "enum": [
+        "EVIDENCE",
+        "REVIEW-REQUEST",
+        "VERDICT",
+        "CORRECTION",
+        "STATUS",
+        "DECISION-REQUEST"
+      ],
+      "type": "string"
+    },
+    "timestamp": {
+      "description": "Author's local time as an ISO 8601 date-time with timezone offset (ET in practice). The pattern enforces the shape in any validator; the format keyword additionally applies where an RFC 3339 format checker is installed.",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([+-][0-9]{2}:[0-9]{2}|Z)$",
+      "type": "string"
+    },
+    "verdict": {
+      "description": "Review outcome (spec section 3), in the canonical spaced spelling, kept strictly separate from status. Required when task_type is VERDICT and PROHIBITED on every other task_type (both enforced by the allOf conditionals). A PASS does not imply LIVE-CONNECTED or OPERATIONALLY TESTED.",
+      "enum": [
+        "PASS",
+        "CONDITIONAL PASS",
+        "FAIL",
+        "NOT REVIEWABLE"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "message_id",
+    "timestamp",
+    "author",
+    "addressee",
+    "task_type",
+    "subject",
+    "payload_ref",
+    "payload_sha256",
+    "decision_asked",
+    "evidence_class",
+    "status",
+    "review_by",
+    "alternate_route",
+    "claim_scope"
+  ],
+  "title": "M&Q AI CONNECT \u2014 Canonical Packet Envelope",
+  "type": "object"
+}
