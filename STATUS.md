@@ -54,6 +54,13 @@ arm, approve, flatten, or trade. Nothing here is live-money automation.
   0 agents are LIVE_CONNECTED and the `register_live` gates
   (proof of possession, independent unconditional PASS, signed
   founder authorization) are unchanged.
+- **Independent review packet:** `REVIEW-PACKET-2026-12-17.md` /
+  `.json` — capability matrix (supervisor, keys, signed reports,
+  registry, status EN/ES, live registration) with evidence + honest
+  gaps, and signed A1–A9 report intake/verify
+  (`python3 scripts/review_packet.py <A1.json> ... <A9.json>`).
+  Current packet verdict **INCOMPLETE** (0/9 signed agent reports
+  received yet; 0 LIVE_CONNECTED — not 100%).
 - **Status page EN/ES:** run `python3 dashboard/app.py`, then
   `/status` (English) or `/status/es` (Español), rendered from the
   pinned public records — no invented state.
@@ -64,5 +71,5 @@ connects nothing live and authorizes no trading.
 ## Tests
 
 Full suite: `~/.venvs/connect/bin/python -m pytest tests/ -q`
-(baseline at main `a152e0d` / PR #12: 188 passed; this change adds
-supervisor-loop + honest EN/ES loop-status tests).
+(baseline at main `0efdf44` / PR #13: 191 passed; this change adds
+review-packet matrix + A1–A9 signed-intake tests).

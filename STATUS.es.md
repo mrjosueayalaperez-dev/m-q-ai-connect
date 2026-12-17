@@ -58,6 +58,14 @@ automatización con dinero real.
   puertas de `register_live` (prueba de posesión, PASS
   incondicional independiente, autorización firmada del fundador)
   no cambian.
+- **Paquete de revisión independiente:**
+  `REVIEW-PACKET-2026-12-17.md` / `.json` — matriz de capacidades
+  (supervisor, claves, informes firmados, registro, estado EN/ES,
+  registro en vivo) con evidencia y brechas honestas, y recepción/
+  verificación de informes firmados A1–A9
+  (`python3 scripts/review_packet.py <A1.json> ... <A9.json>`).
+  Veredicto actual **INCOMPLETE** (0/9 informes firmados recibidos;
+  0 LIVE_CONNECTED — no es 100%).
 - **Página de estado EN/ES:** ejecute `python3 dashboard/app.py` y
   abra `/status` (inglés) o `/status/es` (español), generada desde
   los registros públicos fijados — sin estado inventado.
@@ -68,5 +76,5 @@ conecta nada en vivo ni autoriza operar.
 ## Pruebas
 
 Suite completa: `~/.venvs/connect/bin/python -m pytest tests/ -q`
-(base en main `a152e0d` / PR #12: 188 pasadas; este cambio añade
-pruebas del bucle del supervisor y del estado EN/ES honesto).
+(base en main `0efdf44` / PR #13: 191 pasadas; este cambio añade
+pruebas del paquete de revisión y recepción firmada A1–A9).
