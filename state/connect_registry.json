@@ -2,6 +2,86 @@
   "component": "C5-REGISTRY",
   "records": [
     {
+      "agent_id": "analyst",
+      "role": "Analyst AI (proposal-only review)",
+      "public_key_fingerprint": "2004772353c57e0d1d59042ab4e92c809f0bb31d29fb60b6b855b47e07ec4cca",
+      "key_status": "ISSUED",
+      "connection_status": "LOCALLY_REGISTERED",
+      "registered": true,
+      "source": "Founder permission Dec 17 2026 4:19 AM ET: each agent its own key; generated locally, private seed in ~/.mqconnect-keys 0600, public pinned",
+      "recorded_at": "2026-12-17T04:20:01-05:00"
+    },
+    {
+      "agent_id": "cross-market",
+      "role": "A7 Cross-Market",
+      "public_key_fingerprint": "e575a5132bcabb7bd594d6e2d95d24dbc8724ca323f9b38275abcd63c4b554c6",
+      "key_status": "ISSUED",
+      "connection_status": "LOCALLY_REGISTERED",
+      "registered": true,
+      "source": "Founder permission Dec 17 2026 4:19 AM ET: each agent its own key; generated locally, private seed in ~/.mqconnect-keys 0600, public pinned",
+      "recorded_at": "2026-12-17T04:20:04-05:00"
+    },
+    {
+      "agent_id": "director",
+      "role": "A1 Intelligence Director",
+      "public_key_fingerprint": "db4e1a8179740ef2bb62a4e119dfde5f54b7d8d58a875d9f28ab42d8dfc59122",
+      "key_status": "ISSUED",
+      "connection_status": "LOCALLY_REGISTERED",
+      "registered": true,
+      "source": "Founder permission Dec 17 2026 4:19 AM ET: each agent its own key; generated locally, private seed in ~/.mqconnect-keys 0600, public pinned",
+      "recorded_at": "2026-12-17T04:21:56-05:00"
+    },
+    {
+      "agent_id": "dom",
+      "role": "A3 DOM Intelligence",
+      "public_key_fingerprint": "dbdc3f2c0e1672bd2a2a43df7255dc8d04c0a4b58cc6f75ae352854055953bd1",
+      "key_status": "ISSUED",
+      "connection_status": "LOCALLY_REGISTERED",
+      "registered": true,
+      "source": "Founder permission Dec 17 2026 4:19 AM ET: each agent its own key; generated locally, private seed in ~/.mqconnect-keys 0600, public pinned",
+      "recorded_at": "2026-12-17T04:21:57-05:00"
+    },
+    {
+      "agent_id": "footprint-delta",
+      "role": "A4 Footprint & Delta",
+      "public_key_fingerprint": "e375107fd7ff322a0deba749059ac4dfd3b173d131bec2f14b3169082aede4b8",
+      "key_status": "ISSUED",
+      "connection_status": "LOCALLY_REGISTERED",
+      "registered": true,
+      "source": "Founder permission Dec 17 2026 4:19 AM ET: each agent its own key; generated locally, private seed in ~/.mqconnect-keys 0600, public pinned",
+      "recorded_at": "2026-12-17T04:20:02-05:00"
+    },
+    {
+      "agent_id": "market-data",
+      "role": "A2 Market Data",
+      "public_key_fingerprint": "877f7c253d622de4737e5be6847161aa221755909f10d5e46b451d6f2834fdf1",
+      "key_status": "ISSUED",
+      "connection_status": "LOCALLY_REGISTERED",
+      "registered": true,
+      "source": "Founder permission Dec 17 2026 4:19 AM ET: each agent its own key; generated locally, private seed in ~/.mqconnect-keys 0600, public pinned",
+      "recorded_at": "2026-12-17T04:20:02-05:00"
+    },
+    {
+      "agent_id": "market-structure",
+      "role": "A6 Market Structure Intelligence",
+      "public_key_fingerprint": "e4ce40af4a4ff093040a916139a67ea5665644d037fc37c5b3bb5cd271592376",
+      "key_status": "ISSUED",
+      "connection_status": "LOCALLY_REGISTERED",
+      "registered": true,
+      "source": "Founder permission Dec 17 2026 4:19 AM ET: each agent its own key; generated locally, private seed in ~/.mqconnect-keys 0600, public pinned",
+      "recorded_at": "2026-12-17T04:21:57-05:00"
+    },
+    {
+      "agent_id": "moose",
+      "role": "Moose — Lead Developer (Muse building)",
+      "public_key_fingerprint": "1009cd90ee43c363a4cb894acc365424ca446b56fba367b1935115d206c3bf22",
+      "key_status": "ISSUED",
+      "connection_status": "LOCALLY_REGISTERED",
+      "registered": true,
+      "source": "Founder permission Dec 17 2026 4:19 AM ET: each agent its own key; generated locally, private seed in ~/.mqconnect-keys 0600, public pinned",
+      "recorded_at": "2026-12-17T04:20:05-05:00"
+    },
+    {
       "agent_id": "muse",
       "role": "Chief of Staff",
       "public_key_fingerprint": "8126a2cbf63a9b224c7ec68f834d540faf184e5e3fe387769b5c8782c26d57f0",
@@ -10,6 +90,46 @@
       "registered": true,
       "source": "issued_keys.json: Ed25519 keypair generated locally Dec 2, 2026; fingerprint re-verified at seed time",
       "recorded_at": "2026-12-13T08:32:17-05:00"
+    },
+    {
+      "agent_id": "sentinel",
+      "role": "A9 Risk & Execution Sentinel (proposed ninth)",
+      "public_key_fingerprint": "b788ee05212c6af72a0c9c9fc868964fdefc0eb3c632abd059f7aebe802b3fd2",
+      "key_status": "ISSUED",
+      "connection_status": "LOCALLY_REGISTERED",
+      "registered": true,
+      "source": "Founder permission Dec 17 2026 4:19 AM ET: each agent its own key; generated locally, private seed in ~/.mqconnect-keys 0600, public pinned",
+      "recorded_at": "2026-12-17T04:21:58-05:00"
+    },
+    {
+      "agent_id": "supervisor",
+      "role": "Connect Supervisor (dashboard watch & report)",
+      "public_key_fingerprint": "83026ecd44184b4cc183b79633feaed0247b1c1f5ea2bfcf4642ef12964cd65b",
+      "key_status": "ISSUED",
+      "connection_status": "LOCALLY_REGISTERED",
+      "registered": true,
+      "source": "Founder permission Dec 17 2026 4:19 AM ET: each agent its own key; generated locally, private seed in ~/.mqconnect-keys 0600, public pinned",
+      "recorded_at": "2026-12-17T04:20:00-05:00"
+    },
+    {
+      "agent_id": "validator",
+      "role": "A8 Independent Validator",
+      "public_key_fingerprint": "e7d275e0814c38c22ad7c4a9753001c02fbf927b2dd7c540532691c0c075b2c9",
+      "key_status": "ISSUED",
+      "connection_status": "LOCALLY_REGISTERED",
+      "registered": true,
+      "source": "Founder permission Dec 17 2026 4:19 AM ET: each agent its own key; generated locally, private seed in ~/.mqconnect-keys 0600, public pinned",
+      "recorded_at": "2026-12-17T04:20:05-05:00"
+    },
+    {
+      "agent_id": "volume-candle",
+      "role": "A5 Volume & Candle",
+      "public_key_fingerprint": "e7ab2303f8fa6b89163436157651d8f975aefc5ca38b75ba973014516aabb0fc",
+      "key_status": "ISSUED",
+      "connection_status": "LOCALLY_REGISTERED",
+      "registered": true,
+      "source": "Founder permission Dec 17 2026 4:19 AM ET: each agent its own key; generated locally, private seed in ~/.mqconnect-keys 0600, public pinned",
+      "recorded_at": "2026-12-17T04:20:03-05:00"
     },
     {
       "agent_id": "zelator",

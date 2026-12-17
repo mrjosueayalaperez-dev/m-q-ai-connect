@@ -136,7 +136,7 @@ def test_registry_key_states_are_honest():
     assert zelator.key_status == "UNISSUED"
     assert zelator.public_key is None
     for agent in registry.agents.values():
-        if agent.slug not in ("muse",):
+        if agent.slug not in ("muse", "moose"):  # moose issued Dec 17 founder permission
             assert agent.key_status == "UNISSUED"
 
 
