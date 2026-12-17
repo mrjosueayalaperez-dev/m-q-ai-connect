@@ -1,0 +1,26 @@
+{
+  "role": "supervisor",
+  "report": {
+    "checked_at": "2026-12-17T09:31:32.467992+00:00",
+    "environment": "PAPER",
+    "position_side": null,
+    "position_qty": 0.0,
+    "daily_pnl": 96.0,
+    "daily_trades": 3,
+    "max_daily_loss": -300.0,
+    "automation_paused": false,
+    "kill_switch": false,
+    "risk_approval_status": "UNAPPROVED",
+    "approval_expires_at": "2026-12-17T09:00:00+00:00",
+    "journal_entries": 15541,
+    "analyst_status": "CONNECTED",
+    "analyst_reviews": 510,
+    "connectivity": "NOT_CONNECTED",
+    "alerts": [
+      "connectivity NOT_CONNECTED \u2014 live-feed truth unproven, prices may be local/stale",
+      "automation not paused while approval is UNAPPROVED"
+    ]
+  },
+  "signature": "cLJqFAeZC73S7JWxaSBmGffeOx3M6xtTqd3zk86Ew6EZnLOO4BEH1lv0auud/+LrFk9ArUBHIpvSsiWdTpp1Bg==",
+  "fingerprint": "83026ecd44184b4cc183b79633feaed0247b1c1f5ea2bfcf4642ef12964cd65b"
+}
