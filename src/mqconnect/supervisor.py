@@ -135,8 +135,43 @@ class DashboardSupervisor:
                 f"while approval is {report.risk_approval_status}")
         if report.analyst_status != "CONNECTED":
             report.alerts.append(f"Analyst {report.analyst_status}")
+        if report.connectivity != "CONNECTED":
+            report.alerts.append(
+                f"connectivity {report.connectivity} — live-feed truth "
+                "unproven, prices may be local/stale")
+        if report.automation_paused is False and \
+                report.risk_approval_status != "APPROVED":
+            report.alerts.append(
+                "automation not paused while approval is "
+                f"{report.risk_approval_status}")
         return report
 
 
+def signed_supervision_report(supervisor: DashboardSupervisor | None = None,
+                              keys_dir=None) -> dict:
+    """Live check + report signed by the supervisor role key.
+
+    Verification against the pinned public key in issued_keys.json must
+    pass before the report leaves; a report that does not verify is
+    refused, never emitted unsigned or unverified.
+    """
+    from dataclasses import asdict
+
+    from .reports import sign_report, verify_report
+
+    report = (supervisor or DashboardSupervisor()).check()
+    signed = sign_report("supervisor", asdict(report), keys_dir=keys_dir)
+    if not verify_report(signed):
+        raise SupervisorRefusal(
+            "signed supervisor report failed verification against the "
+            "pinned supervisor key — refusing to emit it")
+    return signed
+
+
 if __name__ == "__main__":  # pragma: no cover - manual live check
-    print(DashboardSupervisor().check().summary())
+    import sys
+
+    if "--signed" in sys.argv:
+        print(json.dumps(signed_supervision_report(), indent=2))
+    else:
+        print(DashboardSupervisor().check().summary())
