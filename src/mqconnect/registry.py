@@ -190,11 +190,11 @@ class AgentRegistry:
             )
             self.agents[agent.slug] = agent
         # Apply issued signing keys (public data) recorded beside this
-        # module. Only Muse's key has been issued so far — generated
-        # locally Dec 2, 2026, private half in the operator key store
-        # directory. Zelator's slot is explicitly UNISSUED in that
-        # file: his real public key can only arrive in a packet from
-        # him, carried by the founder relay; none is invented here.
+        # module. Muse issued Dec 2, 2026; per-role keys plus founder
+        # and Zelator reviewer keys issued/pinned Dec 17, 2026 per
+        # founder ruling (Muse generated locally, Josue final
+        # approval; private seeds outside the repo, mode 0600).
+        # ISSUED is not LIVE_CONNECTED.
         for slug, entry in _load_issued_keys().items():
             agent = self.agents.get(slug)
             if agent is None:

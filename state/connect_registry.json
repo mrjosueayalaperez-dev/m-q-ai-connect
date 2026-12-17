@@ -134,12 +134,12 @@
     {
       "agent_id": "zelator",
       "role": "Strategy & Independent Review",
-      "public_key_fingerprint": null,
-      "key_status": "KEY_UNISSUED",
-      "connection_status": "SPECIFIED",
-      "registered": false,
-      "source": "NOT REGISTERED — no public key on record; a real key can only arrive in a packet from Zelator via the founder relay",
-      "recorded_at": "2026-12-13T08:32:17-05:00"
+      "public_key_fingerprint": "bc9cdbe44214ee3087f56e1bf85c6b2f6031aca2a9b8d8db14e73570f6b99528",
+      "key_status": "ISSUED",
+      "connection_status": "LOCALLY_REGISTERED",
+      "registered": true,
+      "source": "Founder ruling Dec 17 2026 (Muse makes the Connect keys; Josue final approval; go-ahead 7:45 AM ET): generated locally by Muse, private seed in ~/.mqconnect-keys 0600, public pinned. Reviewer role; ceiling LOCALLY_REGISTERED, cannot self-review register_live, not LIVE_CONNECTED",
+      "recorded_at": "2026-12-17T07:45:00-05:00"
     }
   ]
 }

@@ -40,14 +40,15 @@ agent is live-connected until register_live is actually executed with
 real evidence.
 
 Seeding: :meth:`ConnectRegistry.seeded` creates a registry holding
-exactly the two identities the Connect record establishes — Muse,
-whose Ed25519 key was really issued on Dec 2, 2026 (read from
-``issued_keys.json`` beside this module, and re-verified at seed
-time: the recorded fingerprint must recompute from the recorded
-public key), and Zelator, whose entry is ``KEY_UNISSUED`` /
-NOT REGISTERED: his public key does not exist yet, none is invented
-here, and a real one can only arrive in a packet from him via the
-founder relay.
+exactly the two identities the Connect record establishes — Muse
+(issued Dec 2, 2026) and Zelator (reviewer key issued/pinned Dec 17,
+2026 per founder ruling: Muse generated locally, Josue final
+approval). Both are read from ``issued_keys.json`` beside this
+module and re-verified at seed time (fingerprint must recompute
+from the public key) and seed as LOCALLY_REGISTERED — Zelator's
+ceiling here; he cannot self-review ``register_live`` and neither
+identity is LIVE_CONNECTED. If Zelator's entry were UNISSUED he
+would seed SPECIFIED / KEY_UNISSUED instead.
 
 Every mutation, when an audit chain is attached, is recorded in the
 C6 audit chain as a ``REGISTRY_CHANGE`` event (spec C5 output format:
@@ -175,8 +176,8 @@ def _load_trusted_keys(override) -> dict:
     "reviewer_public_keys": {reviewer: b64}}. Default: pinned in
     trusted_keys.json beside this module (a reviewed commit is the
     pinning act). An override is for tests / alternate deployments;
-    it never widens trust silently in production because the default
-    file ships with the founder anchor UNISSUED."""
+    it never widens trust silently in production; the default file
+    pins the founder + Zelator reviewer public keys (Dec 17, 2026)."""
     if override is not None:
         if not isinstance(override, dict):
             raise ConnectRegistryError("trusted_keys override must be a dict")
@@ -302,25 +303,52 @@ class ConnectRegistry:
             ),
             "recorded_at": iso_ts(),
         }
-        registry._records["zelator"] = {
-            "agent_id": "zelator",
-            "role": "Strategy & Independent Review",
-            "public_key_fingerprint": None,
-            "key_status": KEY_UNISSUED,
-            "connection_status": SPECIFIED,
-            "registered": False,
-            "source": (
-                "NOT REGISTERED — no public key on record; a real key can "
-                "only arrive in a packet from Zelator via the founder relay"
-            ),
-            "recorded_at": iso_ts(),
-        }
+        zelator_entry = issued.get("zelator") or {}
+        if zelator_entry.get("status") == "ISSUED" and zelator_entry.get("public_key"):
+            try:
+                z_public = b64d(zelator_entry["public_key"])
+            except Exception:
+                raise ConnectRegistryError(
+                    "Zelator's recorded public key is not valid base64")
+            z_fingerprint = public_key_fingerprint(z_public)
+            if zelator_entry.get("fingerprint") != z_fingerprint:
+                raise ConnectRegistryError(
+                    "Zelator's recorded fingerprint does not recompute "
+                    "from the recorded public key; refusing to seed")
+            registry._records["zelator"] = {
+                "agent_id": "zelator",
+                "role": "Strategy & Independent Review",
+                "public_key_fingerprint": z_fingerprint,
+                "key_status": KEY_ISSUED,
+                "connection_status": LOCALLY_REGISTERED,
+                "registered": True,
+                "source": (
+                    "issued_keys.json: reviewer key issued/pinned Dec 17, "
+                    "2026 per founder ruling (Muse generated locally, "
+                    "Josue final approval); ceiling LOCALLY_REGISTERED, "
+                    "cannot self-review register_live, not LIVE_CONNECTED"
+                ),
+                "recorded_at": iso_ts(),
+            }
+        else:
+            registry._records["zelator"] = {
+                "agent_id": "zelator",
+                "role": "Strategy & Independent Review",
+                "public_key_fingerprint": None,
+                "key_status": KEY_UNISSUED,
+                "connection_status": SPECIFIED,
+                "registered": False,
+                "source": "NOT REGISTERED — no public key on record",
+                "recorded_at": iso_ts(),
+            }
         registry._save()
         registry._record_change("muse", "SEEDED", {
             "connection_status": LOCALLY_REGISTERED, "key_status": KEY_ISSUED,
         })
+        z_rec = registry._records["zelator"]
         registry._record_change("zelator", "SEEDED", {
-            "connection_status": SPECIFIED, "key_status": KEY_UNISSUED,
+            "connection_status": z_rec["connection_status"],
+            "key_status": z_rec["key_status"],
         })
         return registry
 

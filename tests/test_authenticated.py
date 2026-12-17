@@ -3,7 +3,7 @@ signed delivery receipts, bounded retry and dead-lettering.
 
 TEST keys are generated fresh in tmp directories and registered with
 evidence strings that label them TEST. They are not any real agent's
-key. Zelator's real registry slot is UNISSUED (asserted below); the
+key. Zelator's real key is ISSUED/pinned Dec 17, 2026 (asserted below); the
 TEST 'zelator' key stands in for the counterparty purely so the
 authenticated receive path can be exercised end-to-end locally.
 """
@@ -40,7 +40,7 @@ REPO = Path(__file__).resolve().parents[1]
 TEST_KEY_EVIDENCE = "TEST KEY — local test fixture only; not a real issued key."
 TEST_ZELATOR_EVIDENCE = (
     "TEST KEY — simulated counterparty fixture only; NOT Zelator's real "
-    "key (his real registry slot is UNISSUED)."
+    "pinned key."
 )
 
 
@@ -133,10 +133,11 @@ def test_registry_key_states_are_honest():
     assert claude_agent.key_status == "ISSUED"
     assert claude_agent.public_key_fingerprint is not None
     zelator = registry.by_slug("zelator")
-    assert zelator.key_status == "UNISSUED"
-    assert zelator.public_key is None
+    assert zelator.key_status == "ISSUED"  # pinned Dec 17, 2026
+    assert zelator.public_key is not None
+    assert zelator.public_key_fingerprint == "bc9cdbe44214ee3087f56e1bf85c6b2f6031aca2a9b8d8db14e73570f6b99528"
     for agent in registry.agents.values():
-        if agent.slug not in ("muse", "moose"):  # moose issued Dec 17 founder permission
+        if agent.slug not in ("muse", "moose", "zelator"):
             assert agent.key_status == "UNISSUED"
 
 
@@ -213,7 +214,9 @@ def test_unsigned_packet_rejected_when_signature_required(auth_exchange):
     assert any("signature required" in r for r in out["reasons"])
 
 
-def test_unissued_sender_cannot_be_authenticated(tmp_path, test_keys):
+def test_sender_with_unpinned_test_key_cannot_be_authenticated(tmp_path, test_keys):
+    # Zelator's real key is pinned; a fresh TEST key for the same slug
+    # does not match the pinned fingerprint and must be rejected.
     ex = make_auth_exchange(
         tmp_path / "state", tmp_path / "test-keys", register_zelator=False
     )
@@ -227,7 +230,7 @@ def test_unissued_sender_cannot_be_authenticated(tmp_path, test_keys):
     )
     out = ex.receive(env, payload_bytes=PAYLOAD, signature=sig)
     assert out["status"] == "REJECTED"
-    assert any("UNISSUED" in r for r in out["reasons"])
+    assert any("authentication:" in r for r in out["reasons"])
 
 
 def test_replayed_signed_packet_rejected_as_duplicate(auth_exchange):

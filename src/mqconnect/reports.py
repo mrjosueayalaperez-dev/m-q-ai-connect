@@ -23,6 +23,8 @@ ROLES = {
  "cross-market": "A7 Cross-Market",
  "validator": "A8 Independent Validator",
  "moose": "Moose — Lead Developer (Muse building)",
+ "zelator": "Zelator — Strategy & Independent Review (reviewer; ceiling LOCALLY_REGISTERED, cannot self-review)",
+ "founder": "Founder (Josue Ayala-Perez) — final approval",
 }
 _ISSUED = Path(__file__).with_name("issued_keys.json")
 

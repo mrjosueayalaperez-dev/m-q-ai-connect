@@ -49,9 +49,10 @@ def test_ladder_persistence_round_trip(tmp_path):
     assert any("synthetic" in e for e in data["zelator"]["evidence"])
 
 
-def test_zelator_still_unissued_by_default():
+def test_zelator_issued_pinned_by_default():
     reg = AgentRegistry()
     z = reg.by_slug("zelator")
-    assert z.key_status == "UNISSUED"
-    assert z.public_key is None
+    assert z.key_status == "ISSUED"
+    assert z.public_key is not None
+    assert z.public_key_fingerprint == "bc9cdbe44214ee3087f56e1bf85c6b2f6031aca2a9b8d8db14e73570f6b99528"
     assert z.status == "REGISTERED"

@@ -8,45 +8,50 @@ arm, approve, flatten, or trade. Nothing here is live-money automation.
 
 ## What is true today
 
-- **13 identities LOCALLY_REGISTERED** in the C5 registry
-  (`state/connect_registry.json`): `muse` (Dec 2) plus 12 roles issued
-  Dec 17 per founder permission — A1–A9 dashboard roles (`director`,
-  `market-data`, `dom`, `footprint-delta`, `volume-candle`,
-  `market-structure`, `cross-market`, `validator`, `sentinel`) and the
-  reporting identities `supervisor`, `analyst`, `moose`. Each holds its
-  own Ed25519 key; private seeds live outside the repo
+- **14 identities LOCALLY_REGISTERED** in the C5 registry
+  (`state/connect_registry.json`): the 13 from earlier Dec 17
+  (`muse` Dec 2 plus A1–A9 dashboard roles `director`, `market-data`,
+  `dom`, `footprint-delta`, `volume-candle`, `market-structure`,
+  `cross-market`, `validator`, `sentinel` and reporting identities
+  `supervisor`, `analyst`, `moose`) **plus `zelator`** (independent
+  reviewer), whose key is now ISSUED/pinned. Each holds its own
+  Ed25519 key; private seeds live outside the repo
   (`~/.mqconnect-keys/`, mode 0600), public keys are pinned in
   `src/mqconnect/issued_keys.json`.
-- **LOCALLY_REGISTERED is not LIVE_CONNECTED.** No agent is
-  LIVE_CONNECTED; no verified two-way live exchange is claimed from
-  local registration alone.
+- **Founder + Zelator keys: ISSUED/pinned Dec 17, 2026.** Per Josue's
+  ruling that day ("Muse makes the Connect keys; I'm the final
+  approval"; go-ahead 7:45 AM ET), Muse generated both locally;
+  only the public halves are in this repo
+  (`src/mqconnect/trusted_keys.json`: founder anchor + Zelator
+  reviewer anchor). Founder fingerprint
+  `6e91e140c39ec03a8871574ae8dc84da934f5cb25f33e1bdc844e40b166e1b60`;
+  Zelator fingerprint
+  `bc9cdbe44214ee3087f56e1bf85c6b2f6031aca2a9b8d8db14e73570f6b99528`.
+- **LOCALLY_REGISTERED / ISSUED is not LIVE_CONNECTED.** **0 agents
+  are LIVE_CONNECTED**; no verified two-way live exchange is claimed
+  from local registration or key pinning alone. Zelator's ceiling is
+  LOCALLY_REGISTERED: as reviewer he **cannot self-review**
+  `register_live` (self-review is refused in code), and live
+  registration still requires proof of possession, an unconditional
+  PASS verdict from an independent reviewer, and signed founder
+  authorization naming the agent.
 - **Signed supervisor reporting works and verifies.** The committed
   sample `SUPERVISOR-REPORT-SAMPLE-2026-12-17.json` verifies against
-  the pinned supervisor public key. Check it yourself (public key only,
-  no secret involved):
+  the pinned supervisor public key:
 
       python3 scripts/verify_report.py SUPERVISOR-REPORT-SAMPLE-2026-12-17.json
       # VERIFIED role=supervisor fingerprint=83026ecd…  (exit 0)
-      # Any tampering prints FAILED and exits 1.
 
 - **Status page EN/ES:** run `python3 dashboard/app.py`, then
-  `/status` (English) or `/status/es` (Español). Both are rendered
-  from the pinned public records above — no invented state.
+  `/status` (English) or `/status/es` (Español), rendered from the
+  pinned public records — no invented state.
 
-## UNISSUED — founder-hand only, by design
-
-- **Founder master key: UNISSUED.** Josue generates it by his own hand
-  only (`FOUNDER-KEY.md`); nobody generates it for him and the private
-  half never enters chat, email, or this repo. Until he does,
-  `register_live` fails closed — correct and safe.
-- **Zelator key: UNISSUED.** His key is his to supply; no agent may
-  invent or pin a key for another party.
-
-No new keys were issued by the status/verify work, and no secret
-material is in this repository.
+No secret material is in this repository. Pinning these keys
+connects nothing live and authorizes no trading.
 
 ## Tests
 
 Full suite: `~/.venvs/connect/bin/python -m pytest tests/ -q`
-(baseline at main `7ebc3cc`: 182 passed; this change adds the
-pinned-key e2e, verify-CLI, and EN/ES status tests).
+(baseline at main `823a86a`: 187 passed; this change updates the
+founder/Zelator pinning, seeded-registry, self-review, and EN/ES
+status tests).
