@@ -1,0 +1,86 @@
+{
+  "proof": "LOCAL_SUPERVISOR_LOOP",
+  "mode": "PAPER_WATCH_ONLY",
+  "iterations": 3,
+  "verified_against_pinned_key": true,
+  "tamper_check": "FAILED_AS_REQUIRED",
+  "live_connected_claim": false,
+  "note": "Local loop operational != external LIVE_CONNECTED. 0 agents LIVE_CONNECTED; register_live gates unchanged.",
+  "signed_reports": [
+    {
+      "role": "supervisor",
+      "report": {
+        "checked_at": "2026-12-17T13:10:12.372868+00:00",
+        "environment": "PAPER",
+        "position_side": null,
+        "position_qty": 0.0,
+        "daily_pnl": 96.0,
+        "daily_trades": 3,
+        "max_daily_loss": -300.0,
+        "automation_paused": true,
+        "kill_switch": false,
+        "risk_approval_status": "UNAPPROVED",
+        "approval_expires_at": null,
+        "journal_entries": 15763,
+        "analyst_status": "CONNECTED",
+        "analyst_reviews": 510,
+        "connectivity": "NOT_CONNECTED",
+        "alerts": [
+          "connectivity NOT_CONNECTED \u2014 live-feed truth unproven, prices may be local/stale"
+        ]
+      },
+      "signature": "njnwgbP8UAzXDkhoXFn94HVx2eUG1J6GZNPMFk1lf+0L91Rxy+hgmBavHmyULfbodOku0BJD8McWNeI8EmtjCw==",
+      "fingerprint": "83026ecd44184b4cc183b79633feaed0247b1c1f5ea2bfcf4642ef12964cd65b"
+    },
+    {
+      "role": "supervisor",
+      "report": {
+        "checked_at": "2026-12-17T13:10:20.156745+00:00",
+        "environment": "PAPER",
+        "position_side": null,
+        "position_qty": 0.0,
+        "daily_pnl": 96.0,
+        "daily_trades": 3,
+        "max_daily_loss": -300.0,
+        "automation_paused": true,
+        "kill_switch": false,
+        "risk_approval_status": "UNAPPROVED",
+        "approval_expires_at": null,
+        "journal_entries": 15763,
+        "analyst_status": "CONNECTED",
+        "analyst_reviews": 510,
+        "connectivity": "NOT_CONNECTED",
+        "alerts": [
+          "connectivity NOT_CONNECTED \u2014 live-feed truth unproven, prices may be local/stale"
+        ]
+      },
+      "signature": "z/FqGrfbGHg3oKVFJKOic5Q9hz8OxGi6JJw/JgcyaEPIzBDg62zlpF4jy+h87gpd6AqsENuSpANiXMqDbqjaDQ==",
+      "fingerprint": "83026ecd44184b4cc183b79633feaed0247b1c1f5ea2bfcf4642ef12964cd65b"
+    },
+    {
+      "role": "supervisor",
+      "report": {
+        "checked_at": "2026-12-17T13:10:28.053957+00:00",
+        "environment": "PAPER",
+        "position_side": null,
+        "position_qty": 0.0,
+        "daily_pnl": 96.0,
+        "daily_trades": 3,
+        "max_daily_loss": -300.0,
+        "automation_paused": true,
+        "kill_switch": false,
+        "risk_approval_status": "UNAPPROVED",
+        "approval_expires_at": null,
+        "journal_entries": 15763,
+        "analyst_status": "CONNECTED",
+        "analyst_reviews": 510,
+        "connectivity": "NOT_CONNECTED",
+        "alerts": [
+          "connectivity NOT_CONNECTED \u2014 live-feed truth unproven, prices may be local/stale"
+        ]
+      },
+      "signature": "fWImB1/mLgVps+o9qEWNch0dXZ+JoIoGKvKbF4XZGijNGeIiq29bnHb7kt3w4mwMdo2q4iNrXHrRoqgw7RgcDA==",
+      "fingerprint": "83026ecd44184b4cc183b79633feaed0247b1c1f5ea2bfcf4642ef12964cd65b"
+    }
+  ]
+}

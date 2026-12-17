@@ -42,6 +42,18 @@ arm, approve, flatten, or trade. Nothing here is live-money automation.
       python3 scripts/verify_report.py SUPERVISOR-REPORT-SAMPLE-2026-12-17.json
       # VERIFIED role=supervisor fingerprint=83026ecd…  (exit 0)
 
+- **Local supervisor loop: OPERATIONAL (Dec 17, 2026 proof).**
+  `python3 scripts/supervisor_loop.py --iterations 3 --interval 5`
+  ran 3 watch-only GETs of the paper dashboard status endpoint;
+  each report was signed by the supervisor role key, verified
+  against the pinned public key, and a tampered copy failed
+  verification. Proof: `SUPERVISOR-LOOP-PROOF-2026-12-17.json`
+  (PAPER, flat, daily P&L +$96.00, automation paused, connectivity
+  NOT_CONNECTED alerted honestly — live-feed truth still unproven).
+  **A local loop is not an external LIVE_CONNECTED registration:**
+  0 agents are LIVE_CONNECTED and the `register_live` gates
+  (proof of possession, independent unconditional PASS, signed
+  founder authorization) are unchanged.
 - **Status page EN/ES:** run `python3 dashboard/app.py`, then
   `/status` (English) or `/status/es` (Español), rendered from the
   pinned public records — no invented state.
@@ -52,6 +64,5 @@ connects nothing live and authorizes no trading.
 ## Tests
 
 Full suite: `~/.venvs/connect/bin/python -m pytest tests/ -q`
-(baseline at main `823a86a`: 187 passed; this change updates the
-founder/Zelator pinning, seeded-registry, self-review, and EN/ES
-status tests).
+(baseline at main `a152e0d` / PR #12: 188 passed; this change adds
+supervisor-loop + honest EN/ES loop-status tests).

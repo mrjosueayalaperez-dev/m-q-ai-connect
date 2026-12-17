@@ -12,6 +12,8 @@ Founder and Zelator reviewer anchors are ISSUED/pinned (Dec 17,
 private seeds outside the repo). ISSUED is not LIVE_CONNECTED:
 Zelator's ceiling is LOCALLY_REGISTERED and he cannot self-review
 register_live; 0 agents are LIVE_CONNECTED.
+Local supervisor loop operational Dec 17, 2026 (signed-report proof
+committed); that is NOT external LIVE_CONNECTED (still 0).
 Paper/watch only: Connect supervises the MNQ paper dashboard read-only;
 it cannot arm, approve, flatten, or trade.
 """
@@ -42,6 +44,12 @@ STRINGS = {
         "zelator": "Zelator (ChatGPT) — independent reviewer; ceiling "
                    "LOCALLY_REGISTERED, cannot self-review register_live",
         "verify": "Verify a signed supervisor report against the pinned key:",
+        "loop": "Local supervisor loop operational (Dec 17, 2026): "
+                "watch-only GET of the paper dashboard, signed report, "
+                "pinned-key verification, tamper fails — proof in "
+                "SUPERVISOR-LOOP-PROOF-2026-12-17.json. This is not an "
+                "external LIVE_CONNECTED registration; 0 agents are "
+                "LIVE_CONNECTED.",
     },
     "es": {
         "title": "M&Q AI CONNECT — Estado",
@@ -63,6 +71,13 @@ STRINGS = {
                    "LOCALLY_REGISTERED, no puede auto-revisar register_live",
         "verify": "Verificar un informe firmado del supervisor contra la "
                   "clave fijada:",
+        "loop": "Bucle local del supervisor operativo (17 de diciembre "
+                "de 2026): GET de solo observación del panel paper, "
+                "informe firmado, verificación contra la clave fijada, "
+                "la alteración falla — prueba en "
+                "SUPERVISOR-LOOP-PROOF-2026-12-17.json. Esto no es un "
+                "LIVE_CONNECTED externo; 0 agentes están "
+                "LIVE_CONNECTED.",
     },
 }
 
@@ -129,6 +144,7 @@ def render_status_html(lang: str = "en", status: dict | None = None) -> str:
     return (
         f"<h2>{esc(s['title'])}</h2>"
         f"<p class='note'>{esc(s['paper'])}</p>"
+        f"<p class='note'>{esc(s['loop'])}</p>"
         f"<p>{live_line}</p>"
         f"<h3>{esc(s['local'])} ({len(st['locally_registered'])})</h3>"
         f"<table><tr><th>Agent / Agente</th><th>Status / Estado</th></tr>"

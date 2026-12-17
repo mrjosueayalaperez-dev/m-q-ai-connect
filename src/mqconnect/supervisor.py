@@ -175,3 +175,55 @@ if __name__ == "__main__":  # pragma: no cover - manual live check
         print(json.dumps(signed_supervision_report(), indent=2))
     else:
         print(DashboardSupervisor().check().summary())
+
+
+def run_supervision_loop(iterations: int = 3, interval_seconds: float = 0.0,
+                         supervisor: DashboardSupervisor | None = None,
+                         keys_dir=None, sleep=None) -> dict:
+    """Local watch-only loop proof (founder order Dec 17, 2026).
+
+    Each iteration: one GET of the paper dashboard status, sign with
+    the supervisor role key, verify against the PINNED public key,
+    and confirm a tampered copy FAILS verification. Any failure
+    raises SupervisorRefusal — the loop never emits an unverified or
+    tamper-accepting report.
+
+    Honest scope: this proves the LOCAL supervisor loop is
+    operational against the paper dashboard's read-only status
+    endpoint. It is NOT an external LIVE_CONNECTED registration for
+    any agent; register_live gates (proof of possession, independent
+    unconditional PASS, signed founder authorization) are unchanged.
+    """
+    import copy
+    import time
+
+    from .reports import verify_report
+
+    if iterations < 1:
+        raise SupervisorRefusal("iterations must be >= 1")
+    sup = supervisor or DashboardSupervisor()
+    signed_reports = []
+    for i in range(iterations):
+        if i and interval_seconds:
+            (sleep or time.sleep)(interval_seconds)
+        signed = signed_supervision_report(sup, keys_dir=keys_dir)
+        if not verify_report(signed):
+            raise SupervisorRefusal(
+                "loop report failed pinned-key verification")
+        tampered = copy.deepcopy(signed)
+        tampered["report"]["daily_pnl"] = 999999.0
+        if verify_report(tampered):
+            raise SupervisorRefusal(
+                "tampered loop report VERIFIED — refusing to emit proof")
+        signed_reports.append(signed)
+    return {
+        "proof": "LOCAL_SUPERVISOR_LOOP",
+        "mode": "PAPER_WATCH_ONLY",
+        "iterations": iterations,
+        "verified_against_pinned_key": True,
+        "tamper_check": "FAILED_AS_REQUIRED",
+        "live_connected_claim": False,
+        "note": ("Local loop operational != external LIVE_CONNECTED. "
+                 "0 agents LIVE_CONNECTED; register_live gates unchanged."),
+        "signed_reports": signed_reports,
+    }
