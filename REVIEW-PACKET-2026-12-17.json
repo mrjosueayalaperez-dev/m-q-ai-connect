@@ -1,0 +1,198 @@
+{
+  "packet": "MQ-AI-CONNECT-INDEPENDENT-REVIEW",
+  "date": "2026-12-17",
+  "mode": "PAPER_WATCH_ONLY",
+  "baseline": {
+    "repo": "mrjosueayalaperez-dev/m-q-ai-connect",
+    "main": "0efdf4436f6bfad59a244fb931519c9872cba55b",
+    "tests_passed": 191
+  },
+  "locally_registered": [
+    "analyst",
+    "cross-market",
+    "director",
+    "dom",
+    "footprint-delta",
+    "market-data",
+    "market-structure",
+    "moose",
+    "muse",
+    "sentinel",
+    "supervisor",
+    "validator",
+    "volume-candle",
+    "zelator"
+  ],
+  "live_connected": [],
+  "founder_status": "ISSUED",
+  "zelator_status": "ISSUED",
+  "capability_matrix": [
+    {
+      "capability": "Supervisor (watch & report)",
+      "state": "OPERATIONAL_LOCAL",
+      "evidence": [
+        "src/mqconnect/supervisor.py \u2014 GET-only, fail-closed on non-PAPER, alerts are observations, cannot arm/approve/flatten/trade",
+        "scripts/supervisor_loop.py + SUPERVISOR-LOOP-PROOF-2026-12-17.json \u2014 3 iterations, each signed + verified vs pinned key, tamper failed",
+        "tests/test_supervisor.py, tests/test_supervisor_loop.py"
+      ],
+      "gap": "Local loop only; dashboard connectivity was NOT_CONNECTED in the proof (live-feed truth unproven). A local loop is not an external LIVE_CONNECTED registration."
+    },
+    {
+      "capability": "Per-role keys (A1-A9 + supervisor/analyst/moose/muse/zelator/founder)",
+      "state": "ISSUED_PINNED",
+      "evidence": [
+        "src/mqconnect/issued_keys.json \u2014 public keys + fingerprints pinned, all ISSUED",
+        "src/mqconnect/trusted_keys.json \u2014 founder + Zelator reviewer anchors ISSUED/pinned Dec 17, 2026 (Muse generated locally per founder ruling; Josue final approval)",
+        "tests/test_agent_keys.py, tests/test_founder_key.py"
+      ],
+      "gap": "Private seeds live outside the repo (~/.mqconnect-keys/, 0600) and are never in repo/chat \u2014 by design the reviewer cannot re-derive them; possession is proven only by signature. ISSUED is not LIVE_CONNECTED."
+    },
+    {
+      "capability": "Signed reports (role-attributed)",
+      "state": "OPERATIONAL_LOCAL",
+      "evidence": [
+        "src/mqconnect/reports.py \u2014 Ed25519 sign/verify, canonical MQCONNECT-REPORT-V1 bytes, fail-closed on unknown/unissued role or fingerprint mismatch",
+        "scripts/verify_report.py \u2014 exit 0 VERIFIED / 1 FAILED / 2 usage; public keys only",
+        "SUPERVISOR-REPORT-SAMPLE-2026-12-17.json verifies against the pinned supervisor key"
+      ],
+      "gap": "Only the supervisor has a committed signed-report proof so far; A1-A9 signed reports are what this packet intakes and judges \u2014 until they arrive verified, agent claims are unverified."
+    },
+    {
+      "capability": "Registry (C5, local record)",
+      "state": "14_LOCALLY_REGISTERED",
+      "evidence": [
+        "state/connect_registry.json \u2014 registry of record",
+        "src/mqconnect/connect_registry.py \u2014 reload revalidation against pinned trust anchors, fail-closed",
+        "tests/test_connect_registry.py, tests/test_registry_persistence.py"
+      ],
+      "gap": "LOCALLY_REGISTERED means local identity + pinned public key only. It is not a live connection and proves no two-way exchange."
+    },
+    {
+      "capability": "Status EN/ES (honest labels)",
+      "state": "OPERATIONAL_LOCAL",
+      "evidence": [
+        "STATUS.md / STATUS.es.md; src/mqconnect/status.py rendered from pinned public records only",
+        "dashboard /status (EN) and /status/es (ES)",
+        "tests/test_status_verify_e2e.py"
+      ],
+      "gap": "Status is only as fresh as the pinned records; it reports local state, not live agent health."
+    },
+    {
+      "capability": "Live registration (register_live)",
+      "state": "0_LIVE_CONNECTED",
+      "evidence": [
+        "src/mqconnect/connect_registry.py register_live \u2014 only path to LIVE_CONNECTED: proof of possession + unconditional PASS from an independent reviewer (self-review refused) + signed founder authorization naming the agent; CONDITIONAL PASS does not register",
+        "tests/test_register_live.py"
+      ],
+      "gap": "0 agents are LIVE_CONNECTED. No agent has yet presented the full evidence bundle. Zelator's ceiling is LOCALLY_REGISTERED: as reviewer he cannot self-review his own register_live."
+    }
+  ],
+  "agent_intake": {
+    "A1": {
+      "agent": "A1",
+      "role": "director",
+      "state": "MISSING",
+      "verdict": null,
+      "summary": null,
+      "evidence": [],
+      "gaps": [],
+      "errors": []
+    },
+    "A2": {
+      "agent": "A2",
+      "role": "market-data",
+      "state": "MISSING",
+      "verdict": null,
+      "summary": null,
+      "evidence": [],
+      "gaps": [],
+      "errors": []
+    },
+    "A3": {
+      "agent": "A3",
+      "role": "dom",
+      "state": "MISSING",
+      "verdict": null,
+      "summary": null,
+      "evidence": [],
+      "gaps": [],
+      "errors": []
+    },
+    "A4": {
+      "agent": "A4",
+      "role": "footprint-delta",
+      "state": "MISSING",
+      "verdict": null,
+      "summary": null,
+      "evidence": [],
+      "gaps": [],
+      "errors": []
+    },
+    "A5": {
+      "agent": "A5",
+      "role": "volume-candle",
+      "state": "MISSING",
+      "verdict": null,
+      "summary": null,
+      "evidence": [],
+      "gaps": [],
+      "errors": []
+    },
+    "A6": {
+      "agent": "A6",
+      "role": "market-structure",
+      "state": "MISSING",
+      "verdict": null,
+      "summary": null,
+      "evidence": [],
+      "gaps": [],
+      "errors": []
+    },
+    "A7": {
+      "agent": "A7",
+      "role": "cross-market",
+      "state": "MISSING",
+      "verdict": null,
+      "summary": null,
+      "evidence": [],
+      "gaps": [],
+      "errors": []
+    },
+    "A8": {
+      "agent": "A8",
+      "role": "validator",
+      "state": "MISSING",
+      "verdict": null,
+      "summary": null,
+      "evidence": [],
+      "gaps": [],
+      "errors": []
+    },
+    "A9": {
+      "agent": "A9",
+      "role": "sentinel",
+      "state": "MISSING",
+      "verdict": null,
+      "summary": null,
+      "evidence": [],
+      "gaps": [],
+      "errors": []
+    }
+  },
+  "verified_agents": [],
+  "honest_gaps": [
+    "0 agents LIVE_CONNECTED; LOCALLY_REGISTERED / ISSUED is not LIVE_CONNECTED.",
+    "Zelator ceiling is LOCALLY_REGISTERED \u2014 reviewer cannot self-review register_live.",
+    "Supervisor proof ran with dashboard connectivity NOT_CONNECTED; live-feed truth still unproven.",
+    "Private seeds never in repo/chat; possession is proven only by verified signature.",
+    "Paper/watch only: Connect cannot arm, approve, flatten, or trade; nothing here authorizes live money."
+  ],
+  "verdict": "INCOMPLETE",
+  "verdict_note": "0/9 A1-A9 signed reports verified; missing/invalid reports must arrive signed before independent review can judge the agents. Not 100%.",
+  "reviewer_instructions": [
+    "Re-run: ~/.venvs/connect/bin/python -m pytest tests/ -q",
+    "Verify the sample: python3 scripts/verify_report.py SUPERVISOR-REPORT-SAMPLE-2026-12-17.json",
+    "Intake agent reports: python3 scripts/review_packet.py <A1.json> ... <A9.json> --out-md PACKET.md --out-json PACKET.json",
+    "Judge each A1-A9 claim against the capability matrix evidence; a VERIFIED signature proves who said it, not that it is true."
+  ]
+}

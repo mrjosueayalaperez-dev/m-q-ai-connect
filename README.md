@@ -35,6 +35,10 @@ Full detail: [STATUS.md](STATUS.md) · [STATUS.es.md](STATUS.es.md)
   pinned-verified, tamper fails). Run it:
   `python3 scripts/supervisor_loop.py --iterations 3 --interval 5`.
   A local loop is **not** an external LIVE_CONNECTED registration.
+- **Independent review packet** (`REVIEW-PACKET-2026-12-17.md`):
+  capability matrix with evidence/honest gaps + signed A1–A9 report
+  intake (`scripts/review_packet.py`). Verdict INCOMPLETE until the
+  nine signed reports arrive verified; 0 LIVE_CONNECTED, not 100%.
 - Rev5 specification: ADOPTED Dec 2, 2026, frozen as reference
   (`reference/rev5/`, fingerprints verified — see
   `reference/VERIFICATION.md`).
