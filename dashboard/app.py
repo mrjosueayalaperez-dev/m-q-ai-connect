@@ -33,6 +33,7 @@ from mqconnect.connect_registry import (  # noqa: E402
     default_state_path,
 )
 from mqconnect.registry import TEAMS, AgentRegistry  # noqa: E402
+from mqconnect.status import render_status_html  # noqa: E402
 
 STATE = Path(os.environ.get("MQCONNECT_STATE", REPO / "demo_state"))
 HOST = os.environ.get("MQCONNECT_HOST", "127.0.0.1")
@@ -70,7 +71,8 @@ def page(title: str, body: str) -> str:
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
         f"<title>{esc(title)}</title><style>{CSS}</style></head><body>"
         "<h1>M&amp;Q AI CONNECT</h1>"
-        "<nav><a href='/'>Overview</a><a href='/exchange'>Exchange</a>"
+        "<nav><a href='/'>Overview</a><a href='/status'>Status</a>"
+        "<a href='/status/es'>Estado</a><a href='/exchange'>Exchange</a>"
         "<a href='/audit'>Audit chain</a><a href='/agents'>Agent registry</a></nav>"
         f"{body}</body></html>"
     )
@@ -146,7 +148,7 @@ Simulated packets are labeled <span class='badge sim'>SIMULATED</span> wherever 
 <table><tr><th>Message status</th><th>Count</th></tr>{rows}</table>
 <p>Recorded rejections: <strong>{len(data['rejections'])}</strong></p>
 <p>Audit chain: {chain}</p>
-<p>{auth_line}</p>
+<p>{auth_line} Per-role dashboard keys (A1–A9, supervisor, analyst): see <a href='/status'>Status</a>.</p>
 <p>Governing rules: Rev5 Combined Interface Specification (adopted Dec 2, 2026;
 fingerprints in <code>reference/VERIFICATION.md</code>).</p>
 """
@@ -262,12 +264,21 @@ def agents_page() -> str:
     return page("M&Q AI CONNECT — Agent registry", body)
 
 
-ROUTES = {"/": overview, "/exchange": exchange_page, "/audit": audit_page, "/agents": agents_page}
+def status_page() -> str:
+    return page("M&Q AI CONNECT — Status", render_status_html("en"))
+
+
+def status_page_es() -> str:
+    return page("M&Q AI CONNECT — Estado", render_status_html("es"))
+
+
+ROUTES = {"/": overview, "/status": status_page, "/status/es": status_page_es,
+          "/exchange": exchange_page, "/audit": audit_page, "/agents": agents_page}
 
 
 def render_all() -> str:
     parts = []
-    for path in ("/", "/exchange", "/audit", "/agents"):
+    for path in ("/", "/status", "/status/es", "/exchange", "/audit", "/agents"):
         parts.append(ROUTES[path]())
     return "\n<hr>\n".join(parts)
 
