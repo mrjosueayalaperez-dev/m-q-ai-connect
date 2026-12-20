@@ -64,8 +64,15 @@ automatización con dinero real.
   registro en vivo) con evidencia y brechas honestas, y recepción/
   verificación de informes firmados A1–A9
   (`python3 scripts/review_packet.py <A1.json> ... <A9.json>`).
-  Veredicto actual **INCOMPLETE** (0/9 informes firmados recibidos;
-  0 LIVE_CONNECTED — no es 100%).
+  Los nueve informes firmados A1–A9 fueron recibidos y verificados
+  contra las claves fijadas (PR #15, 17 dic 2026;
+  `review-reports-2026-12-17/`). Veredicto actual
+  **READY_FOR_INDEPENDENT_REVIEW_NOT_100** (9/9 verificados;
+  0 LIVE_CONNECTED — no es 100%). A9 (centinela) es **WATCH_ONLY**
+  (solo observación, sin autoridad de ejecución) en espera del PASS
+  incondicional de Zelator; todos los informes llevan
+  `trade_permission=false`. Un informe firmado prueba autoría, no
+  una conexión en vivo; las puertas de `register_live` no cambian.
 - **Página de estado EN/ES:** ejecute `python3 dashboard/app.py` y
   abra `/status` (inglés) o `/status/es` (español), generada desde
   los registros públicos fijados — sin estado inventado.
@@ -76,5 +83,5 @@ conecta nada en vivo ni autoriza operar.
 ## Pruebas
 
 Suite completa: `~/.venvs/connect/bin/python -m pytest tests/ -q`
-(base en main `0efdf44` / PR #13: 191 pasadas; este cambio añade
-pruebas del paquete de revisión y recepción firmada A1–A9).
+(main `594c82c` / PR #15: 195 pasadas + 12 pruebas de recepción
+firmada A1–A9, según el registro de construcción del 17 dic 2026).
