@@ -37,8 +37,12 @@ Full detail: [STATUS.md](STATUS.md) · [STATUS.es.md](STATUS.es.md)
   A local loop is **not** an external LIVE_CONNECTED registration.
 - **Independent review packet** (`REVIEW-PACKET-2026-12-17.md`):
   capability matrix with evidence/honest gaps + signed A1–A9 report
-  intake (`scripts/review_packet.py`). Verdict INCOMPLETE until the
-  nine signed reports arrive verified; 0 LIVE_CONNECTED, not 100%.
+  intake (`scripts/review_packet.py`). All nine signed A1–A9 reports
+  arrived and verified against pinned keys (PR #15, Dec 17, 2026);
+  packet verdict **READY_FOR_INDEPENDENT_REVIEW_NOT_100** — 0
+  LIVE_CONNECTED, not 100%. A9 (sentinel) is **WATCH_ONLY** pending
+  Zelator's unconditional PASS; every agent report carries
+  `trade_permission=false`.
 - Rev5 specification: ADOPTED Dec 2, 2026, frozen as reference
   (`reference/rev5/`, fingerprints verified — see
   `reference/VERIFICATION.md`).

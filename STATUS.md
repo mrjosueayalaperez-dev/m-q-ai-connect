@@ -59,8 +59,14 @@ arm, approve, flatten, or trade. Nothing here is live-money automation.
   registry, status EN/ES, live registration) with evidence + honest
   gaps, and signed A1–A9 report intake/verify
   (`python3 scripts/review_packet.py <A1.json> ... <A9.json>`).
-  Current packet verdict **INCOMPLETE** (0/9 signed agent reports
-  received yet; 0 LIVE_CONNECTED — not 100%).
+  All nine signed A1–A9 reports received and verified against pinned
+  keys (PR #15, Dec 17, 2026; `review-reports-2026-12-17/`). Current
+  packet verdict **READY_FOR_INDEPENDENT_REVIEW_NOT_100**
+  (9/9 verified; 0 LIVE_CONNECTED — not 100%). A9 (sentinel) verdict
+  is **WATCH_ONLY** (read-only watch, no enforcement authority)
+  pending Zelator's unconditional PASS; all agent reports carry
+  `trade_permission=false`. Signed reports prove authorship, not a
+  live connection; `register_live` gates are unchanged.
 - **Status page EN/ES:** run `python3 dashboard/app.py`, then
   `/status` (English) or `/status/es` (Español), rendered from the
   pinned public records — no invented state.
@@ -71,5 +77,5 @@ connects nothing live and authorizes no trading.
 ## Tests
 
 Full suite: `~/.venvs/connect/bin/python -m pytest tests/ -q`
-(baseline at main `0efdf44` / PR #13: 191 passed; this change adds
-review-packet matrix + A1–A9 signed-intake tests).
+(main `594c82c` / PR #15: 195 passed + 12 A1–A9 signed-intake tests,
+per Dec 17, 2026 build record).
